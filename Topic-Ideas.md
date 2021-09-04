@@ -2,7 +2,7 @@
 
 ## Topic
 
-This project would focus on connecting to the [DN42](https://www.dn42.us/) distributed VPN, which is a project used to learn advanced networking concepts like you might see at an ISP-level.
+This project would focus on connecting to the [DN42](https://www.dn42.us/) distributed VPN, which is a project used to learn advanced networking concepts like you might see at an ISP. This would also require implementing supporting services, for example to prevent BGP hijacking, and to configure services on my network for access by others.
 
 ## Overview
 
@@ -18,7 +18,7 @@ There is also some potential for this project to be continued by another student
 
 ## Topic
 
-This project would focus on creating a tool to automate management of firewall rulesets across vendors, much like [DNSControl](https://stackexchange.github.io/dnscontrol/) does for DNS.
+This project would focus on creating a tool to automate management of firewall rulesets across vendors, much like [DNSControl](https://stackexchange.github.io/dnscontrol/) does for DNS. This would require centralizing firewall rules into a concise, consistent, and clear syntax even with complex network designs.
 
 ## Overview
 
