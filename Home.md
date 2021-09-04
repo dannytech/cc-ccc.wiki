@@ -11,7 +11,6 @@
 
 * [[DN42|Topic Ideas#DN42]]
 * [[Firewall Automation|Topic Ideas#Firewall Automation]]
-* [[GNS3 Network Emulation|Topic Ideas#GNS3 Network Emulation]]
 
 ## Design Projects
 
