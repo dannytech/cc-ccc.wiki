@@ -18,7 +18,7 @@ There is also some potential for this project to be continued by another student
 
 ## Topic
 
-This project would focus on creating a tool to automate management of firewall rulesets across vendors, much like [DNSControl](https://stackexchange.github.io/dnscontrol/) does for DNS, but also designed for complex situations such as zone-based firewalls where traffic might need to pass through multiple different firewalls.
+This project would focus on creating a tool to automate management of firewall rulesets across vendors, much like [DNSControl](https://stackexchange.github.io/dnscontrol/) does for DNS.
 
 ## Overview
 
