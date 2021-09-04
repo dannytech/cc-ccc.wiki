@@ -2,7 +2,7 @@
 
 ## Topic
 
-This project would focus on connecting to the [DN42](https://www.dn42.us/) distributed VPN, which is a project used to learn advanced networking concepts like you might see at an ISP. This would also require implementing supporting services, for example to prevent BGP hijacking, and to configure services on my network for access by others.
+This project would focus on connecting to the [DN42](https://www.dn42.us/) distributed VPN, which is a project used to learn advanced networking concepts like you might see at an ISP. This would require not just using VPNs and BGP for core internetworking, but also implementing supporting services, for example to prevent BGP hijacking, and configuring services on my network for access by others.
 
 ## Overview
 
