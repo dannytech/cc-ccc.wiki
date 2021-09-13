@@ -14,6 +14,8 @@ Besides the somewhat complicated administrative overhead of registering for addr
 
 There is also some potential for this project to be continued by another student, or at least for my documentation to help with another new deployment. While connecting to DN42 has little practical use for production services since it's only available to other DN42 members, it can continue to be expanded upon with enhancements like automation, high availability, and new and innovative services available to the rest of the network.
 
+[[DN42 Project Decomposition]]
+
 # Firewall Automation
 
 ## Topic
