@@ -14,3 +14,9 @@
 | | This will be useful for choosing VPN technologies to use |
 | 7 | van Beijnum, I. (2002a). BGP (1st edition) [Electronic resource]. O’Reilly Media, Inc. https://learning.oreilly.com/library/view/-/9780596002541/?ar |
 | | This resource will be useful as a reference and a way to learn BGP |
+| 8 | Shrishak, K., & Shulman, H. (2021). Privacy Preserving and Resilient RPKI. ArXiv:2102.02456 [Cs]. http://arxiv.org/abs/2102.02456 |
+| | This resource explains a major issue with RPKI, how it can be misused for censorship, and how to solve the issues |
+| 9 | Anjum, B. (2019). An interview with Jason Ernst: Incentives of a decentralized networking infrastructure. Ubiquity, 2019(April), 2:1-2:6. https://doi.org/10.1145/3326535 |
+| | This is a discussion on the advantages of distributed networking, in the setting of mobile mesh networks |
+| 10 | Lin, P., Bi, J., & Hu, H. (2014). Internetworking with SDN using existing BGP. Proceedings of The Ninth International Conference on Future Internet Technologies - CFI ’14, 1–2. https://doi.org/10.1145/2619287.2619308 |
+| | This is a practical explanation of how legacy networks compare to SDN when doing internetworking using BGP |
