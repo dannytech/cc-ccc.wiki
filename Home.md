@@ -14,6 +14,8 @@
 
 ## Design Projects
 
+* [[Design Project 1]]
+
 # Capstone Implementation (CCC-412)
 
 > Not yet started
