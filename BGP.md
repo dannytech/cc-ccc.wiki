@@ -20,6 +20,7 @@
 Typically, routers store a table of the possible routes for an IP packet to take. These tables are usually a combination of directly connected routes and routes that have been statically set to point at another gateway which is directly connected. An example routing table is below for reference:
 
 | Route | Next Hop | Cost |
+|:-----:|:---------|:----:|
 | 10.0.0.0/16 | Directly Connected on interface eth0 | 0 |
 | 10.1.0.0/16 | Directly Connected on interface eth1 | 0 |
 | 10.2.0.0/16 | 10.1.25.4 | 10 |
