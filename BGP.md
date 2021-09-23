@@ -39,8 +39,34 @@ BGP supports carrying routes of many types, including both classless and classfu
 
 # BGP Protocol
 
-BGP uses TCP port 179, unlike most other routing protocols, which either run on top of IP directly or broadcast using UDP. With BGP, the peer addresses area already known, so TCP connections can be initiated directly. BGP packets use the following format:
+BGP (RFC 1771) uses TCP port 179, unlike most other routing protocols, which either run on top of IP directly or broadcast using UDP. With BGP, the peer addresses area already known, so TCP connections can be initiated directly. BGP packets use the following format:
 
 | Marker | Length | Type | Data |
 |:------:|:------:|:----:|:----:|
 | 16 bytes | 2 bytes | 1 byte | 0 - 4077 bytes |
+
+The message type can be one of either open (1), update (2), notification (3), or keepalive (4), or a newer message type defined in later RFCs. Each message type has a different format, stored in the data field.
+
+## Open
+
+The open message is sent after the TCP connection is opened, to describe the capabilities of the client.
+
+| Version | ASN | Hold Time | Identifier | Parameter Length | Optional Parameters |
+|:-------:|:---:|:---------:|:----------:|:----------------:|:-------------------:|
+| 1 bytes | 2 bytes | 2 bytes | 4 bytes | 1 byte | 0 - 255 bytes |
+
+The BGP version nowadays should be 4. Next, the ASN of the sender identifies who is introducing the routes, and the hold time describes how long the BGP (not TCP) session should be kept alive. The hold time must be at least 3 seconds, the lowest of the hold times between the sender and receiver will be used, and if the time is set to 0, the connection will remain open indefinitely. The identifier is one of the sender's IP addresses, and must remain the same for all BGP sessions. Next, the parameter length specifies the size, in bytes, of the optional parameters field. The optional parameters field, in turn, contains options in the following format:
+
+| Parameter Identifier | Value |
+|:--------------------:|:-----:|
+| 1 byte | 1 byte |
+
+Once an open message has been accepted by the receiver, the two routers will exchange keepalive messages and send the full routing table using update messages, as configured. Once complete, only keepalive messages and incremental updates will be sent.
+
+## Update
+
+Update messages contain routes and are used to both transfer the entire routing table from one device to another, and to send incremental updates to that table.
+
+| UR Length | Withdrawn Routes | PA Routes | Path attributes | NLRI |
+|:---------:|:----------------:|:---------:|:---------------:|:----:|
+| 2 bytes | 0 - 65535 bytes | 2 bytes | 0 - 65535 bytes | 
