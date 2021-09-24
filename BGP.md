@@ -67,6 +67,71 @@ Once an open message has been accepted by the receiver, the two routers will exc
 
 Update messages contain routes and are used to both transfer the entire routing table from one device to another, and to send incremental updates to that table.
 
-| UR Length | Withdrawn Routes | PA Routes | Path attributes | NLRI |
+| UR Length | Withdrawn Routes | PA Length | Path attributes | NLRI |
 |:---------:|:----------------:|:---------:|:---------------:|:----:|
-| 2 bytes | 0 - 65535 bytes | 2 bytes | 0 - 65535 bytes | 
+| 2 bytes | 0 - 65535 bytes | 2 bytes | 0 - 65535 bytes | Variable |
+
+The unfeasible routes (UR) length field stores the length of the withdrawn routes field. The withdrawn routes come in the form of a prefix length field, and enough bytes to store the prefix. The path attributes (PA) fields function similarly, though the format for each path attribute differs. The attributes are made up of a byte containing the flags for the attribute, followed by the attribute type. The flag bits are as follows:
+
+- Optional (the most significant bit): 0 states that the attribute is well-known and supported by all routes, 1 indicates it is optional
+- Transitive: 0 states that the attribute is nontransitive, 1 states it is well-known and transitive
+- Partial: 0 states that the attribute is nontransitive, well-known or complete, 1 states that the attribute is partial and likely unprocessed by the source router
+- Extended: 0 states that the attribute length field is 1 byte, 1 means it is 2 bytes
+
+The attribute types are (from 1-5):
+
+- Origin
+- AS path
+- Next hop
+- Multi Exit Discriminator
+- Local Preference
+
+The path attributes contain information which is by the receiving router to decide which routes are most viable when multiple are received for the same destination. The Network Layer Reachability Information (NLRI) field is of variable length, and occupies the remaining space in the BGP message. It is a list of prefixes in the same format as the withdrawn routes field.
+
+## Notification
+
+The notification message type is sent when a fatal error occurs, and is used to tear down the BGP session.
+
+| Error Code | Error Subcode | Optional Data |
+|:----------:|:-------------:|:-------------:| 
+| 1 byte | 1 byte | Variable |
+
+## Keepalive
+
+The keepalive message is used to maintain the BGP session and indicate the sending router is still up, and consists of a BGP message header with a type of 4, and no contents.
+
+# Propagation
+
+Routes are propagated using the following steps:
+
+- Upon receiving a new route update message, the router checks if it is allowed by filters and then accepts it
+- The route is inserted into the BGP routing table
+- If the new route is better than an existing alternative, it will replace the old route
+- If the new route is worse, it is dropped
+- The router sends a BGP withdrawal for the old route to all of its neighbors
+- The router sends the new route to its neighbors
+
+Due to the quirks of BGP route filtering, it's possible that a downstream router might accept the withdrawal for an existing route but reject a better alternative.
+
+# Path Selection
+
+BGP considers multiple factors when selecting the "best" route. These metrics are typically vendor- and configuration-dependent, so some may be considered in certain scenarios while others may not.
+
+| Metric | Description |
+|:------:|:------------|
+| Local Preference | A vendor-specific metric, BGP will select the route with the highest local preference, which is used to force route selection in intra-AS propagation |
+| AS Path | BGP maintains a list of AS's that exist between the source and destination AS, and it uses this to avoid routing loops, pick routes with the fewest hops, and select routes based on the presence of a preferred transiting AS |
+| Multi Exit Discriminator | Typically used as a last-resort when the cost of two routes is otherwise equal, the MED is used to indicate when a specific link is preferred, for example due to capacity |
+| Communities | Communicated in the format `<ASN>:<NUMBER>`, where the number is a value that is known to have some meaning by that AS, this is rarely used for route selection but can be used to trigger other actions |
+
+The MED differs from the local preference in that the lowest MED is preferred, and it stores the cumulative results from each hop, for example containing the total cost of the route.
+
+The nature of BGP's complex collection of metrics is that it can be customized heavily to fit a particular environment. From the [BGP BOOK]:
+
+> If the route is learned from a BGP speaker in a neighboring autonomous system, then the degree of preference shall be computed based on preconfigured policy information. The exact nature of this policy information and the computation involved is a local matter.
+
+Typically vendors simply allow the administrator to tweak the importance of the available metrics, rather than adding complex logic to perform route selection, so some of the power of BGP is lost. In the case of a tie between two or more routes, they are whittled down by:
+
+- Selecting the route with the lowest MED (if MED is in use)
+- Selecting the route with the lowest cost for the next hop address, as set by an IGP or manually
+- Selecting the route with the lowest IP address in the identifier field, preferring external BGP peers to internal ones
