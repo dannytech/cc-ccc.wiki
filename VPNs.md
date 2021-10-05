@@ -1,4 +1,4 @@
-There are a few VPN options to consider when connecting to peers. Part of the choice relies on whether or not a peer supports a particular protocol, but the other issue is which protocols I want to support. For a long time, OpenVPN was the standard for DN42, since it's relatively simple to configure (unlike IPsec, which is faster), but with the rise of Wireguard, that has become a de-facto standard. Tunneling protocols like GRE and SIT are in theory a simpler method, but they do not include any authentication features, and for that reason minimal use of these protocol is seen on the network.
+There are a few VPN options to consider when connecting to peers. Part of the choice relies on whether or not a peer supports a particular protocol, but the other issue is which protocols I want to support. For a long time, OpenVPN was the standard for DN42, since it's relatively simple to configure (unlike IPsec, which is faster), but with the rise of Wireguard, that has become a de-facto standard. Tunneling protocols like GRE are in theory a simpler method, but they do not include any authentication features, and for that reason minimal use of these protocol is seen on the network.
 
 A major part of testing was determining the best-performing VPN protocols, though another consideration is how easy-to-use those protocols are.
 
@@ -58,4 +58,49 @@ Connecting to host 172.16.42.6, port 5201
 [ ID] Interval           Transfer     Bitrate         Retr
 [  5]   0.00-10.00  sec  5.27 GBytes  4.53 Gbits/sec  1422             sender
 [  5]   0.00-10.00  sec  5.27 GBytes  4.52 Gbits/sec                  receiver
+```
+
+## Wireguard
+
+Wireguard is the first protocol to add on some encryption and authentication overhead, but compared to the rest it should still be blazingly fast. It's also fairly easy to configure, and uses simple public and private keys to connect to peers.
+
+```bash
+wg genkey > privkey
+cat privkey | wg pubkey
+```
+
+Then, in a configuration file called `wg0.conf`:
+
+```ini
+[Interface]
+PrivateKey = <privkey>
+Address = 172.16.42.9/30
+ListenPort = 51820
+
+[Peer]
+PublicKey = <peer pubkey>
+AllowedIPs = 172.16.42.10/30
+Endpoint = 172.16.42.2:51820
+```
+
+Even though Wireguard uses encryption, it pushes a whopping 3gbps, not that much less than just tunneling with GRE.
+
+```
+Connecting to host 172.16.42.10, port 5201
+[  5] local 172.16.42.9 port 56980 connected to 172.16.42.10 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec   350 MBytes  2.94 Gbits/sec  311   1.25 MBytes
+[  5]   1.00-2.00   sec   362 MBytes  3.04 Gbits/sec    0   1.33 MBytes
+[  5]   2.00-3.00   sec   351 MBytes  2.94 Gbits/sec    0   1.39 MBytes
+[  5]   3.00-4.00   sec   365 MBytes  3.06 Gbits/sec    0   1.52 MBytes
+[  5]   4.00-5.00   sec   352 MBytes  2.96 Gbits/sec    0   1.63 MBytes
+[  5]   5.00-6.00   sec   358 MBytes  3.00 Gbits/sec  217   1.18 MBytes
+[  5]   6.00-7.00   sec   361 MBytes  3.03 Gbits/sec    0   1.32 MBytes
+[  5]   7.00-8.00   sec   330 MBytes  2.77 Gbits/sec    0   1.42 MBytes
+[  5]   8.00-9.00   sec   345 MBytes  2.89 Gbits/sec    0   1.50 MBytes
+[  5]   9.00-10.00  sec   342 MBytes  2.87 Gbits/sec    0   1.60 MBytes
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec  3.44 GBytes  2.95 Gbits/sec  528             sender
+[  5]   0.00-10.00  sec  3.43 GBytes  2.95 Gbits/sec                  receiver
 ```
