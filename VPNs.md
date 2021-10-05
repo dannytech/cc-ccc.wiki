@@ -83,7 +83,7 @@ AllowedIPs = 172.16.42.10/30
 Endpoint = 172.16.42.2:51820
 ```
 
-Even though Wireguard uses encryption, it pushes a whopping 3gbps, not that much less than just tunneling with GRE.
+Even though Wireguard uses encryption, it pushes a whopping 3gbps, not that much less than just tunneling with GRE. Unfortunately, there's still some apparent packet loss, at least with the synthetic workload.
 
 ```
 Connecting to host 172.16.42.10, port 5201
