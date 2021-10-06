@@ -4,9 +4,11 @@ A major part of testing was determining the best-performing VPN protocols, thoug
 
 # Results
 
+Testing was performed between two VMs, each with 2 cores and 2GB of RAM, connected using a VirtIO paravirtualized networking adapter (which has no hard bandwidth limit). In theory, this should give reliable results assuming no network bottleneck.
+
 ## No VPN
 
-With no VPN, only a direct (para-virtualized) connection between two boxes, the maximum throughput is 25gbps.
+With no VPN, only a direct connection between two boxes, the maximum throughput is 25gbps.
 
 ```
 Connecting to host 172.16.42.2, port 5201
@@ -103,4 +105,94 @@ Connecting to host 172.16.42.10, port 5201
 [ ID] Interval           Transfer     Bitrate         Retr
 [  5]   0.00-10.00  sec  3.44 GBytes  2.95 Gbits/sec  528             sender
 [  5]   0.00-10.00  sec  3.43 GBytes  2.95 Gbits/sec                  receiver
+```
+
+## OpenVPN
+
+OpenVPN is not known for being fast, but it's not too bad and is much easier to configure than the dreaded IPsec protocol. Still, there are several steps to get it set up. 
+
+### Server
+
+Both the `openvpn` and `easy-rsa` packages are required on the server.
+
+```bash
+mkdir CA
+ln -s /usr/share/easy-rsa/* CA/
+cd CA/
+nano vars
+```
+
+In the variables file, we instruct easy-rsa to use elliptic curves, which are faster and stronger than RSA, and set the common certificate subject.
+
+```
+set_var EASYRSA_REQ_COUNTRY "US"
+set_var EASYRSA_REQ_PROVINCE "Washington"
+set_var EASYRSA_REQ_CITY "Redmond"
+set_var EASYRSA_REQ_ORG "Daniel Hellstern"
+set_var EASYRSA_REQ_EMAIL "dn42@daniel.hellstern.org"
+set_var EASYRSA_REQ_OU "Testing"
+set_var EASYRSA_ALGO "ec"
+set_var EASYRSA_DIGEST "sha256"
+```
+
+Then, simply run `./easyrsa init-pki` and `./eayrsa build-ca` (remember the password!) to create the certificate, then create and sign a server certificate:
+
+```bash
+./easyrsa gen-req server nopass
+./easyrsa sign-req server server
+sudo cp pki/{private/server.key,issued/server.crt,ca.crt} /etc/openvpn/server/
+```
+
+Then, create an OpenVPN server config from the sample:
+
+```bash
+sudo cp /usr/share/doc/openvpn/examples/sample-config-files/server.conf.gz /etc/openvpn/server/
+sudo gunzip /etc/openvpn/server/server.conf.gz
+sudo nano /etc/openvpn/server/server.conf
+```
+
+Before configuring the server, generate a TA key, which will provide additional security to the connection:
+
+```bash
+openvpn --genkey --secret ta.key
+sudo cp ta.key /etc/openvpn/server/
+```
+
+In the config file, change the following options:
+
+```
+;local a.b.c.d
+local 172.16.42.2
+
+;dev tun
+dev tap
+
+;server 10.8.0.0 255.255.255.255.0
+server 172.16.42.12 255.255.255.252
+
+;tls-auth ta.key 0
+tls-crypt ta.key
+
+;cipher AES-256-CBC
+cipher AES-256-GCM
+auth SHA256
+
+;dh dh2048.pem
+dh none
+
+;user nobody
+;group nobody
+user nobody
+group nobody
+```
+
+## Client
+
+For the client certificate, the process is similar:
+
+```bash
+mkdir ~/client-configs/keys/
+./easyrsa gen-req client nopass
+./easyrsa sign-req client client
+sudo cp pki/{private/client.key,issued/client.crt} ~/client-configs/keys/
 ```
