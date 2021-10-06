@@ -28,11 +28,11 @@ On the last line, `Count_occurrences`, I simply changed the string to whatever I
 | `pptp` | 2 |
 | `other` | 25 |
 
-Clearly, Wireguard has the most widespread support, due to its speed and simplicity, plus consistent support across platforms. OpenVPN also has good support, but lags far behind, and simple tunneling protocols like GRE show a fair amount of support.
+Clearly, Wireguard has the most widespread support, due to its speed and simplicity, plus consistent support across platforms. OpenVPN also has good support, but lags far behind, and simple tunneling protocols like GRE show a fair amount of support. Other simply means that the peer is willing to try other VPN protocols by request.
 
-# Results
+# Testing
 
-Testing was performed between two VMs, each with 2 cores and 2GB of RAM, connected using a VirtIO paravirtualized networking adapter (which has no hard bandwidth limit). In theory, this should give reliable results assuming no network bottleneck.
+Testing was performed between two VMs, each with 2 Ryzen cores and 2GB of RAM, connected using a VirtIO paravirtualized networking adapter (which has no hard bandwidth limit). In theory, this should give reliable results assuming no network bottleneck. Testing was performed on a subset of the above networks, based on their usage in DN42, their support across network devices (for example, IPsec is often incompatible between vendors), and how easy they are to configure (IPsec being incredibly difficult to set up and maintain securely).
 
 ## No VPN
 
@@ -296,3 +296,7 @@ Connecting to host 172.16.42.13, port 5201
 [  5]   0.00-10.00  sec   399 MBytes   334 Mbits/sec  343             sender
 [  5]   0.00-10.00  sec   398 MBytes   334 Mbits/sec                  receiver
 ```
+
+# Conclusion
+
+The protocols I will use must be at the intersection of performance and compatibility. For this reason, it is a no-brainer to support Wireguard as a peering option. It easily outpaces any other VPN, and performs close to plain tunneling protocols. It is also easy enough to support simple GRE/Plain tunneling, which is similarly performant and easy to use. I will not use OpenVPN, despite its widespread usage, because it is difficult to configure and lacks in speed. Other protocols, like Tinc and ZeroTier, are used so rarely that it would not make sense to invest the time into supporting them.
