@@ -135,32 +135,6 @@ Connecting to host 172.16.42.10, port 5201
 [  5]   0.00-10.00  sec  3.43 GBytes  2.95 Gbits/sec                  receiver
 ```
 
-## IPsec
-
-IPsec is a widely supported (with many vendor-dependent quirks) and relatively fast VPN protocol, which is probably the most difficult to configure out of all the protocols, at least in a secure way. After installing Strongswan, edit the `/etc/ipsec.conf` file:
-
-```
-conn s2s
-        authby=secret
-        left=%any
-        right=172.16.42.2
-        leftauth=psk
-        rightauth=psk
-        type=transport
-        ike=aes256-sha2_256-modp1024!
-        esp=aes256-sha2_256!
-        auto=add
-        keyexchange=ikev1
-```
-
-Then, edit `/etc/ipsec.secrets` and add a line with the PSK:
-
-```
-172.16.42.1 : PSK <psk>
-```
-
-Then run `sudo ipsec reload` and `sudo ipsec restart` to restart the daemon.
-
 ## OpenVPN
 
 OpenVPN is not known for being fast, but it's not too bad and is much easier to configure than the dreaded IPsec protocol. Still, there are several steps to get it set up. 
