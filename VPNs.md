@@ -2,6 +2,34 @@ There are a few VPN options to consider when connecting to peers. Part of the ch
 
 A major part of testing was determining the best-performing VPN protocols, though another consideration is how easy-to-use those protocols are.
 
+# Usage
+
+Part of the consideration for which VPN to use was whether the VPN is used on the DN42 network. With this in mind, I used the DN42 PingFinder to collect information about the protocols used by [[peers]]. I then took the JSON results from the PingFinder and used CyberChef to parse the VPN types out using the following recipe:
+
+```
+JPath_expression('$..peer_type','\\n')
+Regular_expression('User defined','"(.*)"',true,true,false,false,false,false,'List capture groups')
+Split(',','\\n')
+Sort('Line feed',false,'Alphabetical (case sensitive)')
+Count_occurrences({'option':'Simple string','string':'gre/plain'})
+```
+
+On the last line, `Count_occurrences`, I simply changed the string to whatever I was trying to count. The results are below (some peers support more than one of these):
+
+| Protocol | Occurrences |
+|:--------:|:-----------:|
+| `wireguard` | 214 |
+| `openvpn` | 71 |
+| `gre/plain` | 38 |
+| `gre/ipsec` | 32 |
+| `tinc` | 8 |
+| `zerotier` | 7 |
+| `fastd` | 6 |
+| `pptp` | 2 |
+| `other` | 25 |
+
+Clearly, Wireguard has the most widespread support, due to its speed and simplicity, plus consistent support across platforms. OpenVPN also has good support, but lags far behind, and simple tunneling protocols like GRE show a fair amount of support.
+
 # Results
 
 Testing was performed between two VMs, each with 2 cores and 2GB of RAM, connected using a VirtIO paravirtualized networking adapter (which has no hard bandwidth limit). In theory, this should give reliable results assuming no network bottleneck.
@@ -107,6 +135,32 @@ Connecting to host 172.16.42.10, port 5201
 [  5]   0.00-10.00  sec  3.43 GBytes  2.95 Gbits/sec                  receiver
 ```
 
+## IPsec
+
+IPsec is a widely supported (with many vendor-dependent quirks) and relatively fast VPN protocol, which is probably the most difficult to configure out of all the protocols, at least in a secure way. After installing Strongswan, edit the `/etc/ipsec.conf` file:
+
+```
+conn s2s
+        authby=secret
+        left=%any
+        right=172.16.42.2
+        leftauth=psk
+        rightauth=psk
+        type=transport
+        ike=aes256-sha2_256-modp1024!
+        esp=aes256-sha2_256!
+        auto=add
+        keyexchange=ikev1
+```
+
+Then, edit `/etc/ipsec.secrets` and add a line with the PSK:
+
+```
+172.16.42.1 : PSK <psk>
+```
+
+Then run `sudo ipsec reload` and `sudo ipsec restart` to restart the daemon.
+
 ## OpenVPN
 
 OpenVPN is not known for being fast, but it's not too bad and is much easier to configure than the dreaded IPsec protocol. Still, there are several steps to get it set up. 
@@ -188,7 +242,7 @@ group nobody
 
 The server can then be started using `sudo systemctl enable --now openvpn-server@server`.
 
-## Client
+### Client
 
 For the client certificate, the process is similar:
 
