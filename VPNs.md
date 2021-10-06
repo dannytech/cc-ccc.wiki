@@ -186,6 +186,8 @@ user nobody
 group nobody
 ```
 
+The server can then be started using `sudo systemctl enable --now openvpn-server@server`.
+
 ## Client
 
 For the client certificate, the process is similar:
@@ -195,4 +197,48 @@ mkdir ~/client-configs/keys/
 ./easyrsa gen-req client nopass
 ./easyrsa sign-req client client
 sudo cp pki/{private/client.key,issued/client.crt} ~/client-configs/keys/
+```
+
+Then, copy the `client.conf` sample file and edit it:
+
+```
+;dev tun
+dev tap
+
+;remote my-server-2 1194
+remote 172.16.42.2 1194
+
+;tls-auth ta.key
+;tls-auth ta.key
+
+key-direction 1
+```
+
+Then, at the bottom, add the section tags for `<ca></ca>`, `<cert></cert>`, `<key></key>`, and `<tls-auth></tls-auth>`, and insert the relevant keys and certificates. Then, the config can be installed on the client:
+
+```bash
+sudo cp client.conf /etc/openvpn/client/client.conf
+sudo systemctl enable --now openvpn-client@client
+```
+
+The results for OpenVPN are quite disappointing. Even on a multi-gigabit connection, the most OpenVPN can push is just over 300mbps.
+
+```
+Connecting to host 172.16.42.13, port 5201
+[  5] local 172.16.42.14 port 48528 connected to 172.16.42.13 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  42.1 MBytes   353 Mbits/sec   40   84.7 KBytes
+[  5]   1.00-2.00   sec  43.3 MBytes   363 Mbits/sec   51    104 KBytes
+[  5]   2.00-3.00   sec  38.4 MBytes   322 Mbits/sec   39   78.3 KBytes
+[  5]   3.00-4.00   sec  38.7 MBytes   325 Mbits/sec   28    110 KBytes
+[  5]   4.00-5.00   sec  37.6 MBytes   315 Mbits/sec   27    100 KBytes
+[  5]   5.00-6.00   sec  38.6 MBytes   323 Mbits/sec   17    105 KBytes
+[  5]   6.00-7.00   sec  38.8 MBytes   326 Mbits/sec   33    117 KBytes
+[  5]   7.00-8.00   sec  39.9 MBytes   334 Mbits/sec   23    105 KBytes
+[  5]   8.00-9.00   sec  38.9 MBytes   326 Mbits/sec   43    104 KBytes
+[  5]   9.00-10.00  sec  42.6 MBytes   357 Mbits/sec   42   79.6 KBytes
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec   399 MBytes   334 Mbits/sec  343             sender
+[  5]   0.00-10.00  sec   398 MBytes   334 Mbits/sec                  receiver
 ```
