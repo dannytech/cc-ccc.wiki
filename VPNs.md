@@ -221,7 +221,7 @@ sudo cp client.conf /etc/openvpn/client/client.conf
 sudo systemctl enable --now openvpn-client@client
 ```
 
-The results for OpenVPN are quite disappointing. Even on a multi-gigabit connection, the most OpenVPN can push is just over 300mbps.
+The results for OpenVPN are quite disappointing. Even on a multi-gigabit connection, the most OpenVPN can push is just over 300mbps. This can be partially explained by the fact that OpenVPN is using just a single core, and 70% of it.
 
 ```
 Connecting to host 172.16.42.13, port 5201
