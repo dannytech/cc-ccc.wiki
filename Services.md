@@ -2,7 +2,7 @@ Besides the router itself, there are a few supporting services needed, mainly an
 
 # RPKI Cache Server
 
-There are a couple good options for RPKI cache servers. First, Cloudflare's GoRTR is based on Go and is extremely lightweight, supporting large amounts of request, and it's very easy to configure. Another option is NLnet Labs' Routinator, which is also easy to set up and is written in Rust, making it similarly lightweight and fast.
+There are a couple good options for RPKI cache servers. First, Cloudflare's [GoRTR](https://github.com/cloudflare/gortr) is based on Go and is extremely lightweight, supporting large amounts of request, and it's very easy to configure. Another option is NLnet Labs' [Routinator](https://github.com/NLnetLabs/routinator), which is also easy to set up and is written in Rust, making it similarly lightweight and fast.
 
 # BGP Looking Glass
 
