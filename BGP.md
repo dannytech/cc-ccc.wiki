@@ -1,3 +1,5 @@
+This research page is based on the [[van Beijnum text|References#7]].
+
 # Definitions
 
 | Term | Definition |
