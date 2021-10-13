@@ -137,3 +137,13 @@ Typically vendors simply allow the administrator to tweak the importance of the 
 - Selecting the route with the lowest MED (if MED is in use)
 - Selecting the route with the lowest cost for the next hop address, as set by an IGP or manually
 - Selecting the route with the lowest IP address in the identifier field, preferring external BGP peers to internal ones
+
+# Multiprotocol Support
+
+BGP originally was designed to be used with IPv4, but the introduction of IPv6 necessitated a change to support it without completely replacing BGP. Current versions of BGP can support multiprotocol extensions, referred to as MBGP or BGP4+, which allows for the NLRI field to be dynamically defined by specifying the protocol type with an extension. The extension is also designed to support other address families like E.164 (phone numbers).
+
+| AFI | SAFI | NH length | Next hop | SNPAs | SNPA | NLRI |
+|:---:|:----:|:---------:|:--------:|:-----:|:----:|:----:|
+| 2 bytes | 1 byte | 1 byte | variable | 1 byte | variable | variable |
+
+The AFI, or Address Family Indicator, specifies the address type, like IPv6 or E.164. The Subsequent Address Family Information (SAFI), expands on this by specifying whether the prefixes it will originate are (in the IP world) multicast or unicast. It's important to know that while the standard is for multi-_protocol_ extensions, the extensions actually carry information about the addressing, not any protocols. While IPv4 and IPv6 addresses are tied to a protocol, other addresses like E.164 aren't tied to a specific protocol. Next come the next hop length and value fields (allowing for variable-length next hops), plus the Sub-Network Point of Attachment count and values. The SNPAs are additional information that might be needed by a protocol for routing, these can be thought of as intermediary MAC addresses required in addition to a next hop IP address. Each SNPA has a 4-_bit_ length field followed by the value, a rather unclean (though functional) solution. The NLRI field maintains the same format as the normal update message.
