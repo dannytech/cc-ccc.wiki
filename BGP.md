@@ -1,4 +1,4 @@
-This research page is based on the [[van Beijnum text|References#7]].
+This research page is based on the [[van Beijnum text|References#7]], chapters 1 and 2.
 
 # Definitions
 
