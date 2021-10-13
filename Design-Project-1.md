@@ -6,7 +6,7 @@ In this design project, I'm going to find and document (testing wherever possibl
 
 ## Objectives
 
-The end result of this design project should include tabled comparisons of various options, plus information about how well these options might work with the rest of the DN42 network (ensuring maximum compatibility). The initial documentation need not be deeply technical, that will come later.
+The end result of this design project should include tabled comparisons of various router hardware, router software, and VPN options, plus information about how well they might work with the rest of the DN42 network (ensuring maximum compatibility). The initial documentation need not be deeply technical, that will come later. I will also do research write detailed notes about BGP that I can reference later.
 
 ## Project Plan
 
