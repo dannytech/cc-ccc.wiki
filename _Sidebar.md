@@ -1,4 +1,4 @@
-# Capstone Design
+# [[Capstone Design|Home]]
 
 ## Topic
 
