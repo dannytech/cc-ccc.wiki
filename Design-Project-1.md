@@ -16,7 +16,8 @@ The end result of this design project should include tabled comparisons of vario
   * [[VPNs]]
   * [[Router Hardware]]
   * [[Router Operating Systems]]
-  * [[Peers]] (_In Progress_)
+  * Extra: [[Peers]] (_In Progress_)
+  * Extra: [[Services]]
 
 ## Outcome
 
