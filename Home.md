@@ -5,7 +5,7 @@
 * [LinkedIn](https://linkedin.com/in/daniel-hellstern)
 * [Email](mailto:daniel.hellstern@mymail.champlain.edu)
 
-# Capstone Design (CCC-410)
+# Capstone Design
 
 ## Topic Ideas
 
@@ -15,7 +15,3 @@
 ## Design Projects
 
 * [[Design Project 1]]
-
-# Capstone Implementation (CCC-412)
-
-> Not yet started
