@@ -128,7 +128,7 @@ BGP considers multiple factors when selecting the "best" route. These metrics ar
 
 The MED differs from the local preference in that the lowest MED is preferred, and it stores the cumulative results from each hop, for example containing the total cost of the route.
 
-The nature of BGP's complex collection of metrics is that it can be customized heavily to fit a particular environment. From the [BGP BOOK]:
+The nature of BGP's complex collection of metrics is that it can be customized heavily to fit a particular environment. From the [[van Beijnum|References#7]] text:
 
 > If the route is learned from a BGP speaker in a neighboring autonomous system, then the degree of preference shall be computed based on preconfigured policy information. The exact nature of this policy information and the computation involved is a local matter.
 
