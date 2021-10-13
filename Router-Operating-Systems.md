@@ -1,6 +1,6 @@
 There are a few router OS's I considered, including those bundled with hardware, which were ultimately shot down due to underperforming hardware and a lack of features (for example, EdgeRouters have slow hardware and use a fork of VyOS with a subset of its features). Other options like Sophos UTM and Untangle were discarded because they are not freely available, at least not with the required feature set.
 
-Other plain operating systems like Linux or FreeBSD might be more beneficial for automation purposes, but are otherwise more difficult to set up and centrally manage like VyOS and the others allow.
+Other plain operating systems like Linux or FreeBSD might be more beneficial for automation purposes, but are otherwise more difficult to set up and centrally manage like VyOS and the others allow. The individual effort of using `iptables`, FRRouting, Wireguard, and persistent GRE tunnels is wrapped up into a single interface in the routing OS's considered below.
 
 | Features | VyOS | pfSense | OpnSense |
 |:--------:|:----:|:-------:|:--------:|
