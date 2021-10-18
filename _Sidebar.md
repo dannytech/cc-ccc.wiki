@@ -12,6 +12,7 @@
   - [[VPNs]]
   - [[Router Hardware]]
   - [[Router Operating Systems]]
+- [[Design Project 2]]
 
 ## Miscellaneous
 
