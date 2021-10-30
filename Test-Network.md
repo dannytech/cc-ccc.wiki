@@ -3,3 +3,16 @@ The test network is comprised of two virtual machines running [[VyOS]], with a s
 Rather than using hardware, I will be running this virtual network on my at-home hypervisor, which runs Proxmox, and currently has an internal bridge interface configured, which the routers are connected to.
 
 ![](https://github.com/dannytech/cc-ccc-410its/blob/main/Test-Network.png)
+
+The IP addresses are assigned as follows:
+
+| Device | Interface | IP Address |
+|:-------|:---------:|:----------:|
+| `BGP-1` | `eth0` | `10.42.0.1/29` |
+| `BGP-2` | `eth0` | `10.42.0.2/29` |
+| `BGP-1` | `eth0.100` | `172.16.42.1/25` |
+| `BGP-2` | `eth0.200` | `172.16.42.129/25` |
+| `BGP-1` | `gre0` | `10.42.1.1/29` |
+| `BGP-2` | `gre0` | `10.42.1.2/29` |
+| `BGP-1` | `wg0` | `10.42.1.9/29` |
+| `BGP-2` | `wg0` | `10.42.1.10/29` |
