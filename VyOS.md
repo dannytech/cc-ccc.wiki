@@ -14,7 +14,7 @@ Connect the VyOS installation ISO to the virtual CD-ROM drive. Then, boot up the
 
 # Setup
 
-Before configuring services, set the basic system information, including the following:
+Before configuring services, set the basic system information, including the following steps.
 
 ## Hostname
 
