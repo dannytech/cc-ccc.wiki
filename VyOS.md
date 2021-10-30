@@ -20,6 +20,10 @@ Before configuring services, set the basic system information, including the fol
 
 Run `set system host-name <name>` to set the system hostname.
 
+## Accounts
+
+Create a new account by running `set system login user <username> plaintext-password <password>`. When the configuration is committed, the password will be properly hashed and stored in `system login user <username> encrypted-password`. Then, run `exit` twice (or more if a sub-node is selected) to exit configuration mode and log out, and log in with the new user account.
+
 ## Interfaces
 
 ### Ethernets
