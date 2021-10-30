@@ -13,6 +13,8 @@
   - [[Router Hardware]]
   - [[Router Operating Systems]]
 - [[Design Project 2]]
+  - [[Test Network]]
+  - [[VyOS]]
 
 ## Miscellaneous
 
