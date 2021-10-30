@@ -22,8 +22,10 @@ Run `set system host-name <name>` to set the system hostname.
 
 ## Interfaces
 
+### Ethernets
+
 During first-time setup, browse to the `interfaces` node with `edit interfaces`, then configure the ethernets using `set ethernet eth<X> address <ip>`. Usually, no other options are required, but it is recommended to set a `description` for the interface. It's also possible to change the MAC address of the interface by setting its `hw-id`.
 
-### VLANs
+#### VLANs
 
 For creating VLAN interfaces, simply create a `vif <vid>` node underneath the related ethernet interface (another way to do this is to create a switch interface and make it VLAN-aware). The `vif` node supports many of the same options as the ethernet interface does.
