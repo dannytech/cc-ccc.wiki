@@ -1,0 +1,25 @@
+# Basics
+
+VyOS uses a JunOS-style configuration command-line interface, with an operational and configuration mode. To enter configuration mode, simply run `configure`, and to exit it run `exit` or `exit discard` if the changes can be ignored. Then, browse the configuration tree using `show <node>`, set configuration keys with `set <node> <value>`, and traverse the tree using `edit <node>`, `up` to move up one level, and `top` to return to the top of the tree. Tab-completion can be quite helpful in understanding which nodes are available at each level of the tree. Once changes have been made, run `commit` to apply them, then `save` to persist the changes.
+
+If there is a particularly risky procedure that might cause a device lockout, it would be prudent to use the `commit-confirm` command, which applies the changes, then waits for the `confirm` command to be run. If the changes are not confirmed within 5 minutes, the entire router will restart, reverting to the previous configuration.
+
+# Hardware
+
+It is recommended to add a virtual serial console to ease administration of the router. VyOS by default supports the serial console, making actions like copying and pasting easier with the VM.
+
+# Installation
+
+Connect the VyOS installation ISO to the virtual CD-ROM drive. Then, boot up the machine, and VyOS will start automatically in live mode. Once booted, log in with the default credentials `vyos`/`vyos`, then run `install image` and follow the prompts to install to the disk. Once complete, run `reboot` and eject the CD-ROM, and VyOS will be booted from the disk rather than the live image.
+
+# Setup
+
+Before configuring services, set the basic system information, including the following:
+
+## Hostname
+
+Run `set system host-name <name>` to set the system hostname.
+
+## Interfaces
+
+During first-time setup, browse to the `interfaces` node with `edit interfaces`, then configure the ethernets using `set ethernet eth<X> address <ip>`. Usually, no other options are required, but it is recommended to set a `description` for the interface. It's also possible to change the MAC address of the interface by setting its `hw-id`.
