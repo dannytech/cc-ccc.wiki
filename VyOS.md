@@ -38,7 +38,7 @@ For creating VLAN interfaces, simply create a `vif <vid>` node underneath the re
 
 ### GRE
 
-To create a GRE tunnel interface, switch to configuration mode and `edit interfaces`, then begin editing a new tunnel interface with `edit tunnel tun0`. Configure it with `set encapsulation gre`, and set a tunnel (inside) address with `set address <ip>/<cidr>`. Set a description with `set description <desc>`, then configure the peer address with `set remote <ip>` and select the source using `set source-interface eth<N>`.
+To create a GRE tunnel interface, switch to configuration mode and `edit interfaces`, then begin editing a new tunnel interface with `edit tunnel tun0`. Configure it with `set encapsulation gre`, and set a tunnel (inside) address with `set address <ip>/<cidr>`. Set a description with `set description <desc>`, then configure the peer address with `set remote <ip>` and select the source using `set source-address <address>`.
 
 It is also possible to establish multiple tunnels between the same source and destination using tunnel "keys". These numbers have no cryptographic or security use, they simply differentiate tunnels, and can be set with `set ip parameters key <key>`. The tunnel can also be configured in GRETAP mode, which supports tunneling of layer 2 traffic over GRE.
 
@@ -46,3 +46,10 @@ If configured correctly, it should be possible to ping the inside address of the
 
 ### Wireguard
 
+Unlike other interface types, to create a Wireguard VPN interface, first run `generate wireguard named-keypairs <name>` in operational mode. This will generate and save a keypair under the given name, which should ideally correspond with a Wireguard interface name. Then, show the keypair with `show wireguard keypairs privkey <name>`, replacing `privkey` with `pubkey` to view the corresponding public key. The _public_ key will need to be shared with peers. Switch to configuration mode and run `edit interfaces`, then create a new Wireguard interface with `edit wireguard wg0`.
+
+Before anything else, set the private key generated earlier by running `set private-key <name>`, specifying the name of the keypair rather than the key itself. Then, set the VPN (inside) address with `set address <ip>/<cidr>`, and the description with `set description <desc>`. Set the listening port for this tunnel with `set port <port>`. Next, begin configuring a peer with `edit peer <name>`. Run `set address <ip>` and `set port <port>` to configure the IP and port of the peer's endpoint. Ask them for their public key and attach it with `set pubkey <pubkey>`.
+
+Because the VPN will be used to dynamically route traffic, Wireguard must be configured to allow traffic from any IP address to go through the tunnel. The way to do this is to set the tunnel's `AllowedIPs` to `0.0.0.0/0`, which matches all addresses, however Wireguard will not allow multiple peers to have the same or overlapping routes. For this reason, every peer must have its own local `wg<N>` interface. Run `set allowed-ips 0.0.0.0/0` for each interface's peer.
+
+Note that the procedure on VyOS 1.4.x is slightly different, and allows keypairs to be generated and directly installed to an interface with a single command.
