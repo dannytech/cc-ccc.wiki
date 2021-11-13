@@ -55,3 +55,9 @@ Because the VPN will be used to dynamically route traffic, Wireguard must be con
 Note that the procedure on VyOS 1.4.x is slightly different, and allows keypairs to be generated and directly installed to an interface with a single command.
 
 Once complete, it should be possible to ping the (inside) IP of the other end of the VPN tunnel.
+
+## Routing
+
+### Static
+
+The simplest possible setup is to use static routing to send traffic over the tunnels. A route can be added simply by running `set protocols static route <network>/<cidr> next-hop <endpoint>`, providing the inside IP of the other end of the tunnel as the next hop. Optionally, the route distance (used to choose between two equal paths) can be set by adding `distance <num>` to the end.
