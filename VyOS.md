@@ -61,3 +61,9 @@ Once complete, it should be possible to ping the (inside) IP of the other end of
 ### Static
 
 The simplest possible setup is to use static routing to send traffic over the tunnels. A route can be added simply by running `set protocols static route <network>/<cidr> next-hop <endpoint>`, providing the inside IP of the other end of the tunnel as the next hop. Optionally, the route distance (used to choose between two equal paths) can be set by adding `distance <num>` to the end. If no cost is applied and the interfaces therefore have equal weight, VyOS will simply send the traffic to the first defined next hop which is reachable (i.e. the tunnel is up).
+
+### BGP
+
+BGP is remarkably easy to set up on VyOS. In configuration mode, create a new local Autonomous System (AS) by running `edit protocols bgp <asn>`. Then, simply add a neighbor by running `set neighbor <endpoint> remote-as <asn>`, pointing to the inside address of the established tunnel. It may be necessary to `set neighbor <endpoint> ebgp-multihop <hops>` to the amount of hops away the host is, if the VPN tunnel goes through multiple hops (since BGP by default uses a TTL of 1).
+
+Back in operational mode, running `show ip bgp summary` should display the route distribution status.
