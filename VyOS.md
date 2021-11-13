@@ -69,3 +69,18 @@ BGP is remarkably easy to set up on VyOS. In configuration mode, create a new lo
 Then, simply add a neighbor by running `set neighbor <endpoint> remote-as <asn>`, pointing to the inside address of the established tunnel. It may be necessary to `set neighbor <endpoint> ebgp-multihop <hops>` to the amount of hops away the host is, if the VPN tunnel goes through multiple hops (since BGP by default uses a TTL of 1). VyOS also supports setting up multiple neighbors with the same ASN, for example to allow redundancy through multiple tunnels.
 
 Back in operational mode, running `show ip bgp summary` should display the route distribution status.
+
+#### RPKI
+
+VyOS fully supports checking RPKI signatures using a cache server. Begin by setting one like [[GoRTR|Services#gortr]] up, then run `set protocols rpki cache <ip> port <port>` to connect to it. Next, create a route map, which conditionally applies policies to routes, including RPKI validation. Run `edit policy route-map <name>`, then run the following commands to create a mapping which allows signed routes and routes which are not expected to be signed, and denies routes which must be signed by are not.
+
+```bash
+set rule 10 action 'permit'
+set rule 10 match rpki 'valid'
+set rule 20 action 'permit'
+set rule 20 match rpki 'notfound'
+set rule 30 action 'deny'
+set rule 30 match rpki 'invalid'
+```
+
+Lastly, apply the route map to all peers by going into each peer with `edit protocols bgp <asn> neighbor <endpoint>` and running `set address-family ipv4-unicast route-map import <name>` and `set address-family ipv4-unicast route-map export <name>` (for IPv6 as well, if necessary). This will filter both incoming and outgoing routes according to the route map.
