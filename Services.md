@@ -6,7 +6,7 @@ There are a couple good options for RPKI cache servers. First, Cloudflare's [GoR
 
 ## GoRTR
 
-On a Debian-based Linux server, download the `.deb` file from the [latest release](https://github.com/cloudflare/gortr/releases), and install it using `sudo dpkg -i gortr_<version>_amd64.deb` (it can also be installed from source using the instructions in the [README](https://github.com/cloudflare/gortr#install-it)). Then, edit the file at `/etc/default/gortr`, and set the `GORTR_ARGS` variable to `-bind [::1]:8282 -cache https://dn42.burble.com/roa/dn42_roa_46.json -verify false -checktime false`. Then, set up an Nginx reverse proxy to add SSL to the connection for added security. GoRTR can also be configured to listen on SSH if desired as another secure channel.
+On a Debian-based Linux server, download the `.deb` file from the [latest release](https://github.com/cloudflare/gortr/releases), and install it using `sudo dpkg -i gortr_<version>_amd64.deb` (it can also be installed from source using the instructions in the [README](https://github.com/cloudflare/gortr#install-it)). Then, edit the file at `/etc/default/gortr`, and set the `GORTR_ARGS` variable to `-cache https://dn42.burble.com/roa/dn42_roa_46.json -verify false -checktime false`. GoRTR can also be configured to listen on SSH if desired as a secure channel, or served over HTTPS.
 
 GoRTR also exposes a Prometheus metrics endpoint on port `8080` at `/metrics`, if monitoring is necessary.
 
