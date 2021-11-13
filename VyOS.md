@@ -60,4 +60,4 @@ Once complete, it should be possible to ping the (inside) IP of the other end of
 
 ### Static
 
-The simplest possible setup is to use static routing to send traffic over the tunnels. A route can be added simply by running `set protocols static route <network>/<cidr> next-hop <endpoint>`, providing the inside IP of the other end of the tunnel as the next hop. Optionally, the route distance (used to choose between two equal paths) can be set by adding `distance <num>` to the end.
+The simplest possible setup is to use static routing to send traffic over the tunnels. A route can be added simply by running `set protocols static route <network>/<cidr> next-hop <endpoint>`, providing the inside IP of the other end of the tunnel as the next hop. Optionally, the route distance (used to choose between two equal paths) can be set by adding `distance <num>` to the end. If no cost is applied and the interfaces therefore have equal weight, VyOS will simply send the traffic to the first defined next hop which is reachable (i.e. the tunnel is up).
