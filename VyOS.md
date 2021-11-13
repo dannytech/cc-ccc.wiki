@@ -42,5 +42,7 @@ To create a GRE tunnel interface, switch to configuration mode and `edit interfa
 
 It is also possible to establish multiple tunnels between the same source and destination using tunnel "keys". These numbers have no cryptographic or security use, they simply differentiate tunnels, and can be set with `set ip parameters key <key>`. The tunnel can also be configured in GRETAP mode, which supports tunneling of layer 2 traffic over GRE.
 
+If configured correctly, it should be possible to ping the inside address of the other end of the tunnel.
+
 ### Wireguard
 
