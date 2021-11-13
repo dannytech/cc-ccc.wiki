@@ -66,6 +66,6 @@ The simplest possible setup is to use static routing to send traffic over the tu
 
 BGP is remarkably easy to set up on VyOS. In configuration mode, create a new local Autonomous System (AS) by running `edit protocols bgp <asn>`. Next, share the local routes by adding them with `set address-family ipv4-unicast network <network>/<cidr>` (VyOS also supports IPv6 routes). Also, set the router ID to an IP low in the assigned DN42 prefix using `set parameters router-id <ip>`.
 
-Then, simply add a neighbor by running `set neighbor <endpoint> remote-as <asn>`, pointing to the inside address of the established tunnel. It may be necessary to `set neighbor <endpoint> ebgp-multihop <hops>` to the amount of hops away the host is, if the VPN tunnel goes through multiple hops (since BGP by default uses a TTL of 1).
+Then, simply add a neighbor by running `set neighbor <endpoint> remote-as <asn>`, pointing to the inside address of the established tunnel. It may be necessary to `set neighbor <endpoint> ebgp-multihop <hops>` to the amount of hops away the host is, if the VPN tunnel goes through multiple hops (since BGP by default uses a TTL of 1). VyOS also supports setting up multiple neighbors with the same ASN, for example to allow redundancy through multiple tunnels.
 
 Back in operational mode, running `show ip bgp summary` should display the route distribution status.
