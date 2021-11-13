@@ -35,3 +35,12 @@ During first-time setup, browse to the `interfaces` node with `edit interfaces`,
 #### VLANs
 
 For creating VLAN interfaces, simply create a `vif <vid>` node underneath the related ethernet interface (another way to do this is to create a switch interface and make it VLAN-aware). The `vif` node supports many of the same options as the ethernet interface does.
+
+### GRE
+
+To create a GRE tunnel interface, switch to configuration mode and `edit interfaces`, then begin editing a new tunnel interface with `edit tunnel tun0`. Configure it with `set encapsulation gre`, and set a tunnel (inside) address with `set address <ip>/<cidr>`. Set a description with `set description <desc>`, then configure the peer address with `set remote <ip>` and select the source using `set source-interface eth<N>`.
+
+It is also possible to establish multiple tunnels between the same source and destination using tunnel "keys". These numbers have no cryptographic or security use, they simply differentiate tunnels, and can be set with `set ip parameters key <key>`. The tunnel can also be configured in GRETAP mode, which supports tunneling of layer 2 traffic over GRE.
+
+### Wireguard
+
