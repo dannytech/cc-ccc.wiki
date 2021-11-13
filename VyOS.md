@@ -72,7 +72,7 @@ Back in operational mode, running `show ip bgp summary` should display the route
 
 #### RPKI
 
-VyOS fully supports checking RPKI signatures using a cache server. Begin by setting one like [[GoRTR|Services#gortr]] up, then run `set protocols rpki cache <ip> port <port>` to connect to it. Next, create a route map, which conditionally applies policies to routes, including RPKI validation. Run `edit policy route-map <name>`, then run the following commands to create a mapping which allows signed routes and routes which are not expected to be signed, and denies routes which must be signed by are not.
+VyOS fully supports checking RPKI signatures using a cache server. Begin by setting one like [[GoRTR|Services#gortr]] up, then run `set protocols rpki cache <ip> port <port>` to connect to it. Also set the preference, which defines which server to prioritize if multiple are defined. Do this by running `set protocols rpki cache <ip> preference <priority>`. Next, create a route map, which conditionally applies policies to routes, including RPKI validation. Run `edit policy route-map <name>`, then run the following commands to create a mapping which allows signed routes and routes which are not expected to be signed, and denies routes which must be signed by are not.
 
 ```bash
 set rule 10 action 'permit'
