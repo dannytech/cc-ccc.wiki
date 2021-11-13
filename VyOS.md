@@ -53,3 +53,5 @@ Before anything else, set the private key generated earlier by running `set priv
 Because the VPN will be used to dynamically route traffic, Wireguard must be configured to allow traffic from any IP address to go through the tunnel. The way to do this is to set the tunnel's `AllowedIPs` to `0.0.0.0/0`, which matches all addresses, however Wireguard will not allow multiple peers to have the same or overlapping routes. For this reason, every peer must have its own local `wg<N>` interface. Run `set allowed-ips 0.0.0.0/0` for each interface's peer.
 
 Note that the procedure on VyOS 1.4.x is slightly different, and allows keypairs to be generated and directly installed to an interface with a single command.
+
+Once complete, it should be possible to ping the (inside) IP of the other end of the VPN tunnel.
