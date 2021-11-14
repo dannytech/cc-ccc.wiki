@@ -18,3 +18,9 @@ The end result of this design project should be a functional test network, but t
   * [[BGP on VyOS|VyOS#bgp]]
   * [[BGP]] (continued)
   * [[Services]] (continued)
+
+## Outcome
+
+During this 3-week sprint, I worked almost fully hands-on with a cohesive test network, moving on from the previous design project where much of my work was theoretical or testing in isolation. I set up a complete network on my own infrastructure, with a simple bridge and two routers, with the routers doing the heavy lifting of having additional virtual networks, setting up tunnels, and sharing routes between each other. The testing reaffirmed my choice of using VyOS, which easily supports most if not all the functionality I need and is relatively easy to configure.
+
+Moving forward, I still need to do some more research to better understand the signing and validation of routes, as well as investigating possible options for automation, including using the Ansible `vyos_config` module to generate configurations from a simple YAML file and apply them to the router(s). I will then need to focus on registering for address space, preparing to provision infrastructure, and finding my first peers.
