@@ -38,7 +38,7 @@ For creating VLAN interfaces, simply create a `vif <vid>` node underneath the re
 
 ### GRE
 
-To create a GRE tunnel interface, switch to configuration mode and `edit interfaces`, then begin editing a new tunnel interface with `edit tunnel tun0`. Configure it with `set encapsulation gre`, and set a tunnel (inside) address with `set address <ip>/<cidr>`. Set a description with `set description <desc>`, then configure the peer address with `set remote <ip>` and select the source using `set source-address <address>`.
+To create a [GRE tunnel](https://docs.vyos.io/en/equuleus/configuration/interfaces/tunnel.html) interface, switch to configuration mode and `edit interfaces`, then begin editing a new tunnel interface with `edit tunnel tun0`. Configure it with `set encapsulation gre`, and set a tunnel (inside) address with `set address <ip>/<cidr>`. Set a description with `set description <desc>`, then configure the peer address with `set remote <ip>` and select the source using `set source-address <address>`.
 
 It is also possible to establish multiple tunnels between the same source and destination using tunnel "keys". These numbers have no cryptographic or security use, they simply differentiate tunnels, and can be set with `set ip parameters key <key>`. The tunnel can also be configured in GRETAP mode, which supports tunneling of layer 2 traffic over GRE.
 
@@ -46,13 +46,13 @@ If configured correctly, it should be possible to ping the inside address of the
 
 ### Wireguard
 
-Unlike other interface types, to create a Wireguard VPN interface, first run `generate wireguard named-keypairs <name>` in operational mode. This will generate and save a keypair under the given name, which should ideally correspond with a Wireguard interface name. Then, show the keypair with `show wireguard keypairs privkey <name>`, replacing `privkey` with `pubkey` to view the corresponding public key. The _public_ key will need to be shared with peers. Switch to configuration mode and run `edit interfaces`, then create a new Wireguard interface with `edit wireguard wg0`.
+Unlike other interface types, to create a [Wireguard](https://docs.vyos.io/en/equuleus/configuration/interfaces/wireguard.html) VPN interface, first run `generate wireguard named-keypairs <name>` in operational mode. This will generate and save a keypair under the given name, which should ideally correspond with a Wireguard interface name. Then, show the keypair with `show wireguard keypairs privkey <name>`, replacing `privkey` with `pubkey` to view the corresponding public key. The _public_ key will need to be shared with peers. Switch to configuration mode and run `edit interfaces`, then create a new Wireguard interface with `edit wireguard wg0`.
 
 Before anything else, set the private key generated earlier by running `set private-key <name>`, specifying the name of the keypair rather than the key itself. Then, set the VPN (inside) address with `set address <ip>/<cidr>`, and the description with `set description <desc>`. Set the listening port for this tunnel with `set port <port>`. Next, begin configuring a peer with `edit peer <name>`. Run `set address <ip>` and `set port <port>` to configure the IP and port of the peer's endpoint. Ask them for their public key and attach it with `set pubkey <pubkey>`.
 
 Because the VPN will be used to dynamically route traffic, Wireguard must be configured to allow traffic from any IP address to go through the tunnel. The way to do this is to set the tunnel's `AllowedIPs` to `0.0.0.0/0`, which matches all addresses, however Wireguard will not allow multiple peers to have the same or overlapping routes. For this reason, every peer must have its own local `wg<N>` interface. Run `set allowed-ips 0.0.0.0/0` for each interface's peer.
 
-Note that the procedure on VyOS 1.4.x is slightly different, and allows keypairs to be generated and directly installed to an interface with a single command.
+Note that the procedure on [VyOS 1.4.x](https://docs.vyos.io/en/latest/configuration/interfaces/wireguard.html) is slightly different, and allows keypairs to be generated and directly installed to an interface with a single command.
 
 Once complete, it should be possible to ping the (inside) IP of the other end of the VPN tunnel.
 
@@ -64,7 +64,7 @@ The simplest possible setup is to use static routing to send traffic over the tu
 
 ### BGP
 
-BGP is remarkably easy to set up on VyOS. In configuration mode, create a new local Autonomous System (AS) by running `edit protocols bgp <asn>`. Next, share the local routes by adding them with `set address-family ipv4-unicast network <network>/<cidr>` (VyOS also supports IPv6 routes). Also, set the router ID to an IP low in the assigned DN42 prefix using `set parameters router-id <ip>`. Like Cisco, VyOS also supports redistributing routes using `set address-family ipv4-unicast redistribute <type>`, for example to redistribute routes collected by OSPF.
+[BGP](https://docs.vyos.io/en/equuleus/configuration/protocols/bgp.html) is remarkably easy to set up on VyOS. In configuration mode, create a new local Autonomous System (AS) by running `edit protocols bgp <asn>`. Next, share the local routes by adding them with `set address-family ipv4-unicast network <network>/<cidr>` (VyOS also supports IPv6 routes). Also, set the router ID to an IP low in the assigned DN42 prefix using `set parameters router-id <ip>`. Like Cisco, VyOS also supports redistributing routes using `set address-family ipv4-unicast redistribute <type>`, for example to redistribute routes collected by OSPF.
 
 Then, simply add a neighbor by running `set neighbor <endpoint> remote-as <asn>`, pointing to the inside address of the established tunnel. It may be necessary to `set neighbor <endpoint> ebgp-multihop <hops>` to the amount of hops away the host is, if the VPN tunnel goes through multiple hops (since BGP by default uses a TTL of 1). VyOS also supports setting up multiple neighbors with the same ASN, for example to allow redundancy through multiple tunnels.
 
@@ -72,7 +72,7 @@ Back in operational mode, running `show ip bgp summary` should display the route
 
 #### RPKI
 
-VyOS fully supports checking RPKI signatures using a cache server. Begin by setting one like [[GoRTR|Services#gortr]] up, then run `set protocols rpki cache <ip> port <port>` to connect to it. Also set the preference, which defines which server to prioritize if multiple are defined. Do this by running `set protocols rpki cache <ip> preference <priority>`. Next, create a route map, which conditionally applies policies to routes, including RPKI validation. Run `edit policy route-map <name>`, then run the following commands to create a mapping which allows signed routes and routes which are not expected to be signed, and denies routes which must be signed by are not.
+VyOS fully supports checking [RPKI](https://docs.vyos.io/en/equuleus/configuration/protocols/rpki.html) signatures using a cache server. Begin by setting one like [[GoRTR|Services#gortr]] up, then run `set protocols rpki cache <ip> port <port>` to connect to it. Also set the preference, which defines which server to prioritize if multiple are defined. Do this by running `set protocols rpki cache <ip> preference <priority>`. Next, create a route map, which conditionally applies policies to routes, including RPKI validation. Run `edit policy route-map <name>`, then run the following commands to create a mapping which allows signed routes and routes which are not expected to be signed, and denies routes which must be signed by are not.
 
 ```bash
 set rule 10 action 'permit'
