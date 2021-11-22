@@ -1,6 +1,6 @@
 # Abstract
 
-The Internet has grown to tens of thousands, almost a hundred thousand interconnected networks, all of which can be reached from anywhere in the world. Despite the varying networking software and hardware vendors and the many different mediums through which data is sent, somehow an Internet Service Provider in Japan can access a datacenter in Australia, managed by a team in the US, and how? The complicated world of internetworking and routing technologies is difficult to break into and understand, but my capstone project is to join and explore a growing effort to lower the cost of entry and erode the barriers for working hands-on with those technologies.
+The Internet has grown to tens of thousands, almost a hundred thousand interconnected networks which can be reached from anywhere in the world. Despite the varying networking software and hardware vendors and the many different mediums through which data is sent, somehow an Internet Service Provider in Japan can access a datacenter in Australia, managed by a team in the US, and how? The complicated world of internetworking and routing technologies is difficult to break into and understand, but my capstone project is to join and explore a growing effort to lower the cost of entry and erode the barriers for working hands-on with those technologies.
 
 # Problem/Purpose
 
