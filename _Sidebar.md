@@ -3,6 +3,7 @@
 ## Topic
 
 - [[Topic Ideas]]
+- [[DN42 Topic Description]]
 - [[DN42 Project Decomposition]]
 
 ## Projects
