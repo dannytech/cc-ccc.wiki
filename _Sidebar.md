@@ -24,6 +24,6 @@
 
 ## [[References]]
 
-# Capstone Implementation
+# [[Capstone Implementation|Home]]
 
 - [[Dependencies]]
