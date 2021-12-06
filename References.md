@@ -20,3 +20,27 @@
 | | This is a discussion on the advantages of distributed networking, in the setting of mobile mesh networks |
 | 10 | Lin, P., Bi, J., & Hu, H. (2014). Internetworking with SDN using existing BGP. Proceedings of The Ninth International Conference on Future Internet Technologies - CFI ’14, 1–2. https://doi.org/10.1145/2619287.2619308 |
 | | This is a practical explanation of how legacy networks compare to SDN when doing internetworking using BGP |
+| <a id="11">11</a> | Home. (n.d.). https://dn42.eu/history/Home |
+| | This contains the history of modifications to the homepage of the DN42 wiki, used as context for how old the project is |
+| 12 | Home—Hackerspaces. (n.d.). Retrieved December 5, 2021, from https://dn42.eu/Home#why-dn42_connect-hackerspaces |
+| | This documents DN42's use not just as a learning tool, but also within hackerspace communities |
+| 13 | kernel/git/torvalds/linux.git—Linux kernel source tree. (n.d.). Retrieved December 5, 2021, from https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=bd2463ac7d7ec51d432f23bf0e893fb371a908cd |
+| | This commit marks the point at which Wireguard was merged into the mainline Linux kernel |
+| 14 | Larabel, M. (2018, June 30). US Senator Recommends Open-Source WireGuard To NIST For Government VPN. Phoronix. https://www.phoronix.com/scan.php?page=news_item&px=WireGuard-Senator-Recommends |
+| | This news article is used to emphasize my choice in protocols in the [[Background and History]] essay |
+| 15 | RFC 823. (1982, September). https://datatracker.ietf.org/doc/html/rfc823 |
+| | This and the below RFCs are used as references for the [[Background and History]] essay |
+| 16 | RFC 904. (1984, April). https://datatracker.ietf.org/doc/html/rfc904 |
+| 17 | RFC 1058. (1988, June). https://datatracker.ietf.org/doc/html/rfc1058 |
+| 18 | RFC 1075. (1988, November). https://datatracker.ietf.org/doc/html/rfc1075 |
+| 19 | RFC 1105. (1989, June). https://datatracker.ietf.org/doc/html/rfc1105 |
+| 20 | RFC 1163. (1990, June). https://datatracker.ietf.org/doc/html/rfc1163 |
+| 21 | RFC 1267. (1991, October). https://datatracker.ietf.org/doc/html/rfc1267 |
+| 22 | RFC 1701. (1994, October). https://datatracker.ietf.org/doc/html/rfc1701 |
+| 23 | RFC 1826. (1995, August). https://datatracker.ietf.org/doc/html/rfc1826 |
+| 24 | RFC 1827. (1995, August). https://datatracker.ietf.org/doc/html/rfc1827 |
+| 25 | RFC 1853. (1995, October). https://datatracker.ietf.org/doc/html/rfc1853 |
+| 26 | RFC 2637. (1999, July). https://datatracker.ietf.org/doc/html/rfc2637 |
+| 27 | RFC 4271. (2006, January). https://datatracker.ietf.org/doc/html/rfc4271 |
+| 28 | The History of Border Gateway Protocol—Datapath.io. (2020, October 29). https://web.archive.org/web/20201029233343/https://datapath.io/resources/blog/the-history-of-border-gateway-protocol/ |
+| | This documents a detailed history of BGP, used in the [[Background and History]] to show how routing protocols have developed |
