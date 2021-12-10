@@ -11,3 +11,5 @@ There are not many dependencies required for the DN42 project, though among the 
 | DN42 Peers | People I can peer with to join the network, most of whom I have to contact first | N/A | DN42 Members |
 
 The main variables are the router and server, which can come in many forms. Anything capable of running VyOS could work as the router, such as a Protectli, APU2/4, generic PC, or a VM. The supplementary services could also run in either a VM (ideal) or at worst run alongside each other on a Raspberry Pi server (less than ideal). It might also be possible to make the project cloud-hosted (making things like getting a public IP and DNS name easier), though that would incur much higher costs on a recurring basis.
+
+After discussing with Adam: Router can be any black-box router that supports VyOS, server could be an Antsel One or NUC or similar. Public IP is difficult because firewalling changes as more peers are added.
