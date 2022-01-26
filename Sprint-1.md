@@ -4,7 +4,15 @@ During this sprint, I will be preparing the production network which will connec
 
 # Objectives
 
-By the end of this sprint, I will have a functional production network and router prepared, with little actual traffic passing anywhere but prepared and secured to be interconnected with the rest of the DN42 network. Along the way, I will extensively document the process and specific commands needed to accomplish each task. I will also document any testing performed to ensure functionality or security, which can be used during future sprints to set up new peers or troubleshoot issues.
+- Fully Configured DN42 Router ([[VyOS]])
+  - Generic Settings (hostname, users, etc.)
+  - Firewalls
+  - DMZ (DN42 Network)
+  - LAN/Remote Access
+  - VPN Tested
+- Received DN42 Allocation
+- Contacted First Peer
+- Documentation for all of the above
 
 # Project Plan
 
