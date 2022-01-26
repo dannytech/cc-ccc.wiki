@@ -9,7 +9,6 @@ During this sprint, I will be preparing the production network which will connec
   - Firewalls
   - DMZ (DN42 Network)
   - LAN/Remote Access
-  - VPN Tested
 - Received DN42 Allocation
 - Contacted First Peer
 - Documentation for all of the above
