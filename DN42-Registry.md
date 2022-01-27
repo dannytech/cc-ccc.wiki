@@ -12,17 +12,17 @@ Besides the normal SSH key authentication used to communicate with the Git serve
 
 After creating an account on the DN42 Git site, wait 10 or more minutes, then clone the `dn42/registry` project. All new users are automatically added as collaborators, but this takes some time to take effect. Then, check out a new branch using the format `<username>-<date>/<name>`, where the `username` is your Gitea username, the `date` contains today's date in UTC in the format `YYYYMMDD`, and `name` is a decriptive name of the purpose of the branch (`register` for new members setting up the initial records).
 
-Note that all records should have the second column at exactly 20 characters into the line, padded with spaces from the property name. The script `fmt-my-stuff` will fix improperly indented fields.
+Note that all records should have the second column at exactly 20 characters into the line, padded with spaces from the property name. The script `fmt-my-stuff` will fix improperly indented fields. Also note that most objects support the option `remarks` field, to add comments to a record.
 
 ## Maintainer
 
-The first object, which will be a part of every other registry object, is the maintainer, or `mntner` object. Think of the maintainer object as the user account to log into the registry. In the `data/mntner/` folder, create a new file called `<name>-MNT`, where the `name` is your chosen username for the DN42. Add the following contents.
+The first object, which will be a part of every other registry object, is the maintainer object. Think of the maintainer object as the user account to log into the registry. In the `data/mntner/` folder, create a new file called `<name>-MNT`, where the `name` is your chosen username for the DN42. Add the following contents.
 
 ```yml
-mntner:             <name>-MNT
-admin-c:            <name>-DN42
-tech-c:             <name>-DN42
-mnt-by:             <name>-MNT
+mntner:             DHELLSTERN-MNT
+admin-c:            DHELLSTERN-DN42
+tech-c:             DHELLSTERN-DN42
+mnt-by:             DHELLSTERN-MNT
 auth:               ssh-ed25519 <pubkey> <comment>
 source:             DN42
 ```
@@ -31,14 +31,30 @@ The `admin-c` (for Admin Contact) and `tech-c` (for Tech Contact) will point to 
 
 ## Person
 
-A person object contains the details to reach a point of contact for a given registry object. Unlike the maintainer object which is more like a user account, this object should associate with an actual person, including their email, Twitter, or other contact details.
+A person object contains the details to reach a point of contact for a given registry object. Unlike the maintainer object which is more like a user account, this object should associate with an actual person, including their email, Twitter, or other contact details. Create a new person object with the below contents in `data/person/`, with the filename `<name>-DN42`.
 
 ```yml
-person:             <preferred name>
-e-mail:             <email>
-nic-hdl:            <name>-DN42
-mnt-by:             <name>-MNT
+person:             Daniel Hellstern
+e-mail:             dn42@daniel.hellstern.org
+nic-hdl:            DHELLSTERN-DN42
+mnt-by:             DHELLSTERN-MNT
 source:             DN42
 ```
 
-In the above, the `preferred name` can be a nickname, first name, or full name, whichever is preferred. The `email` must be valid and reachable, this will usually be the main point of contact for other users. Typically the `nic-hdl` and `mntner` names should match, with the difference just being that the NIC handle ends in `DN42` instead of `MNT`. Additional contact details can be specified using `contact:`, such as `contact: twitter: <username>`, and a personal website can be specified with `www:`.
+In the above, the `person` can be a nickname, first name, or full name, whichever is preferred. The `e-mail` must be valid and reachable, this will usually be the main point of contact for other users. Typically the `nic-hdl` and `mntner` names should match, with the difference just being that the NIC handle ends in `DN42` instead of `MNT`. Additional contact details can be specified using `contact`, such as `contact: twitter: <username>`, and a personal website can be specified with `www`.
+
+## Organization
+
+An optional additional step is to create an organization object, which does not have an additional functional purpose, it merely serves to represent that resources are owned by an organization rather than an individual. Create an organization in the folder `data/organisation/`, with the format `ORG-<name>`. I created a Champlain College organization using the below, to act as an umbrella for the resources I provisioned.
+
+```yml
+organisation:       ORG-CHAMPLAIN
+org-name:           Champlain College
+admin-c:            DHELLSTERN-DN42
+tech-c:             DHELLSTERN-DN42
+mnt-by:             DHELLSTERN-MNT
+www:                https://www.champlain.edu
+source:             DN42
+```
+
+Like other resources, the `admin-c`, `tech-c`, and `mnt-by` fields link this to existing contacts and to a valid maintainer. Organization objects also support optional metadata like a website with `www`.
