@@ -58,3 +58,22 @@ source:             DN42
 ```
 
 Like other resources, the `admin-c`, `tech-c`, and `mnt-by` fields link this to existing contacts and to a valid maintainer. Organization objects also support optional metadata like a website with `www`.
+
+## Autonomous Systems
+
+The first actual resource that must be allocated is an autonomous system number. This identifier must be in the range of `AS4242420000` - `AS4242423999`, and an available ASN from that range can be generated [here](https://explorer.burble.com/free#/asn). Create a file in `data/aut-num/`, with the file name containing the ASN, including `AS`.
+
+```yml
+aut-num:            AS4242421878
+as-name:            Champlain College
+admin-c:            DHELLSTERN-DN42
+tech-c:             DHELLSTERN-DN42
+mnt-by:             DHELLSTERN-MNT
+org:                ORG-CHAMPLAIN
+source:             DN42
+```
+
+The field `aut-num` must match the AS number in the filename. Note the use of `org` to link this resource to an organization, which is optional.
+
+## Address Blocks
+
