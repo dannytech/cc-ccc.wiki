@@ -107,6 +107,6 @@ mnt-by:             DHELLSTERN-MNT
 source:             DN42
 ```
 
-Replace `route6` with `route` and an IPv4 netblock for IPv4 routes. The field `max-length` specifies the maximum netblock that can be advertised, meaning that in the above, the smallest netblock that can be advertised would be a `/64` and the largest would be the entire block of `/48`. `max-length` is not required, but is encouraged.
+Replace `route6` with `route` and an IPv4 netblock for IPv4 routes. The field `max-length` specifies the maximum netblock that can be advertised, meaning that in the above, the smallest netblock that can be advertised would be a `/64` and the largest would be the entire block of `/48`. The use of `max-length` is not required, but is encouraged.
 
 # References
