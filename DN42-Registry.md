@@ -97,7 +97,7 @@ Of course, for IPv4 records `inet6num` should be replaced with `inetnum`, and CI
 
 ## Routes
 
-Routes are not technically a required object, but if left out it's likely that routes advertised over BGP will be filtered out. Routes are used to compiled a route origin authorization list, which ensures that routes are originating from the correct ASN. Create a route object using the same file name as the netblocks in either `data/route/` or `data/route6/`, depending on the version.
+Routes are not technically a required object, but if left out it's likely that routes advertised over BGP will be filtered out. Routes are used to compile a route origin authorization list, which ensures that routes are originating from the correct ASN (think of it as a link between ASNs and address space). Create a route object using the same file name as the netblocks in either `data/route/` or `data/route6/`, depending on the version.
 
 ```yml
 route6:             fde6:a552:874f::/48
