@@ -109,6 +109,10 @@ source:             DN42
 
 Replace `route6` with `route` and an IPv4 netblock for IPv4 routes. The field `max-length` specifies the maximum netblock that can be advertised, meaning that in the above, the smallest netblock that can be advertised would be a `/64` and the largest would be the entire block of `/48`. The use of `max-length` is not required, but is encouraged.
 
+# Submitting
+
+Once the changes have been made and committed, first run the `./squash-my-commits` script, which squashes all new commits on the branch into just one. Then, run the `./sign-my-commit --ssh --key <key> DHELLSTERN-MNT` to sign the commit (this will attach the commit to the signature itself, so it does not need to be attached to the conversation of the pull request). The key should be the path to the public or private SSH key file created earlier, and it must correspond to the SSH public key in the maintainer object. Then run `git push --force` and create a new PR to merge in the new allocations. The signature will be automatically verified by a bot, and the schema will be validated. If any changes are requested, perform the same squashing and signing again and it will verify again once the changes are force-pushed. Once all checks pass, a volunteer will verify the request and merge it in.
+
 # References
 
 [Registry README](https://git.dn42.dev/dn42/registry/src/branch/master/README.md)
