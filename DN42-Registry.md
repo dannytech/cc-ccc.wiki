@@ -10,9 +10,9 @@ Besides the normal SSH key authentication used to communicate with the Git serve
 
 # Records
 
-After creating an account on the DN42 Git site, wait 10 or more minutes, then clone the `dn42/registry` project. All new users are automatically added as collaborators, but this takes some time to take effect. Then, check out a new branch using the format `<username>-<date>/<name>`, where the `username` is your Gitea username, the `date` contains today's date in UTC in the format `YYYYMMDD`, and `name` is a decriptive name of the purpose of the branch (`register` for new members setting up the initial records).
+After creating an account on the DN42 Git site, wait 10 or more minutes, then clone the `dn42/registry` project. All new users are automatically added as collaborators, but this takes some time to take effect. Then, check out a new branch using the format `<username>-<date>/<name>`, where the `username` is your Gitea username, the `date` contains today's date in UTC in the format `YYYYMMDD`, and `name` is a decriptive name of the purpose of the branch (`register` for new members setting up the initial records). Once on the new branch, immediately push the branch upstream, as it must be added on the date in the branch name.
 
-Note that all records should have the second column at exactly 20 characters into the line, padded with spaces from the property name. The script `fmt-my-stuff` will fix improperly indented fields. Also note that most objects support the option `remarks` field, to add comments to a record.
+Note that all records should have the second column at exactly 20 characters into the line, padded with spaces from the property name. The script `fmt-my-stuff` will fix improperly indented fields. Also note that most objects support the option `remarks` field, to add comments to a record. See the `data/schema/` directory to see the requirements for individual fields in an object.
 
 ## Maintainer
 
@@ -23,11 +23,12 @@ mntner:             DHELLSTERN-MNT
 admin-c:            DHELLSTERN-DN42
 tech-c:             DHELLSTERN-DN42
 mnt-by:             DHELLSTERN-MNT
+abuse-mailbox:      dn42-abuse@daniel.hellstern.org
 auth:               ssh-ed25519 <pubkey> <comment>
 source:             DN42
 ```
 
-The `admin-c` (for Admin Contact) and `tech-c` (for Tech Contact) will point to a `person` object created in the next step, containing contact information for this maintainer. `mnt-by` indicates that the current object is maintained (owned) by the given maintainer, which in this case points at itself. The `auth` field can container either a PGP or an SSH key, with more information about the format in the [Registry Authentication](https://dn42.dev/howto/Registry-Authentication) section in the wiki. The `source` field is a part of every object and must contain `DN42` (the only time this differs is for objects imported from other interconnected networks like ICVPN or ChaosVPN.
+The `admin-c` (for Admin Contact) and `tech-c` (for Tech Contact) will point to a `person` object created in the next step, containing contact information for this maintainer. `mnt-by` indicates that the current object is maintained (owned) by the given maintainer, which in this case points at itself. It's a good idea, but not required, to add an `abuse-mailbox` to which abuse complaints can be sent. The `auth` field can contain either a PGP or an SSH key, with more information about the format in the [Registry Authentication](https://dn42.dev/howto/Registry-Authentication) section in the wiki. The `source` field is a part of every object and must contain `DN42` (the only time this differs is for objects imported from other interconnected networks like ICVPN or ChaosVPN.
 
 ## Person
 
@@ -77,3 +78,35 @@ The field `aut-num` must match the AS number in the filename. Note the use of `o
 
 ## Address Blocks
 
+IPv4 and IPv6 address space can be allocated using the `inetnum` and `inet6num` objects. They are saved in `data/inetnum/` and `data/inet6num/`, respectively. The filenames should be the CIDR/prefix notation with the `/` replaced with `_`, for example `2001:db8:c184:_48` These objects are nearly identical otherwise. Available address blocks can be generated [here (v4)](https://explorer.burble.com/free#/4) and [here (v6)](https://explorer.burble.com/free#/6). IPv6 addresses are generally preferred on the network, and taking larger than a `/26` IPv4 block should be done with care and reasonable justifications.
+
+```yml
+inet6num:           fde6:a552:874f:0000:0000:0000:0000:0000 - fde6:a552:874f:ffff:ffff:ffff:ffff:ffff
+cidr:               fde6:a552:874f::/48
+netname:            CHAMPLAIN-NETWORK
+country:            US
+admin-c:            DHELLSTERN-DN42
+tech-c:             DHELLSTERN-DN42
+mnt-by:             DHELLSTERN-MNT
+org:                ORG-CHAMPLAIN
+status:             ASSIGNED
+source:             DN42
+```
+
+Of course, for IPv4 records `inet6num` should be replaced with `inetnum`, and CIDR should contain an IPv4 netblock. Note again the optional use of `org` to associate the resources with the organization. This object also includes the optional field `country`, which most members provide as a way of geolocating address space. The `status` field is required as a way of stated that the netblock is allocated, not reserved or in some other state. There is no hierarchical geographical distribution of networks, so consecutive netblocks may not be anywhere close to each other.
+
+## Routes
+
+Routes are not technically a required object, but if left out it's likely that routes advertised over BGP will be filtered out. Routes are used to compiled a route origin authorization list, which ensures that routes are originating from the correct ASN. Create a route object using the same file name as the netblocks in either `data/route/` or `data/route6/`, depending on the version.
+
+```yml
+route6:             fde6:a552:874f::/48
+origin:             AS4242421878
+max-length:         64
+mnt-by:             DHELLSTERN-MNT
+source:             DN42
+```
+
+Replace `route6` with `route` and an IPv4 netblock for IPv4 routes. The field `max-length` specifies the maximum netblock that can be advertised, meaning that in the above, the smallest netblock that can be advertised would be a `/64` and the largest would be the entire block of `/48`.
+
+# References
