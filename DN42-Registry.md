@@ -66,7 +66,7 @@ The first actual resource that must be allocated is an autonomous system number.
 
 ```yml
 aut-num:            AS4242421878
-as-name:            Champlain College
+as-name:            CHAMPLAIN-AS
 admin-c:            DHELLSTERN-DN42
 tech-c:             DHELLSTERN-DN42
 mnt-by:             DHELLSTERN-MNT
@@ -110,3 +110,7 @@ source:             DN42
 Replace `route6` with `route` and an IPv4 netblock for IPv4 routes. The field `max-length` specifies the maximum netblock that can be advertised, meaning that in the above, the smallest netblock that can be advertised would be a `/64` and the largest would be the entire block of `/48`. The use of `max-length` is not required, but is encouraged.
 
 # References
+
+[Registry README](https://git.dn42.dev/dn42/registry/src/branch/master/README.md)
+[Getting Started](https://dn42.dev/howto/Getting-Started)
+[Registry Authentication](https://dn42.dev/howto/Registry-Authentication)
