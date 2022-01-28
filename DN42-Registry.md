@@ -84,12 +84,12 @@ IPv4 and IPv6 address space can be allocated using the `inetnum` and `inet6num` 
 inet6num:           fde6:a552:874f:0000:0000:0000:0000:0000 - fde6:a552:874f:ffff:ffff:ffff:ffff:ffff
 cidr:               fde6:a552:874f::/48
 netname:            CHAMPLAIN-NETWORK
+status:             ASSIGNED
 country:            US
 admin-c:            DHELLSTERN-DN42
 tech-c:             DHELLSTERN-DN42
 mnt-by:             DHELLSTERN-MNT
 org:                ORG-CHAMPLAIN
-status:             ASSIGNED
 source:             DN42
 ```
 
