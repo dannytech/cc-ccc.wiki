@@ -26,4 +26,4 @@ Lastly, confirm all the installer settings are correct, then start the install. 
 
 Once Proxmox has booted, access it via it's IP at the port `8006`, using HTTPS. A good first step is to set up a second drive as a Directory storage and set up a backup job to automatically back up VMs to this storage.
 
-[[https://github.com/dannytech/cc-ccc/blob/main/CCC-412/Sprint%201/Screenshots/Proxmox%20Install/proxmox-backups.jpg|Backup configuration]]
+[[https://github.com/dannytech/cc-ccc/blob/main/CCC-412/Sprint%201/Screenshots/Proxmox%20Install/proxmox-backups.png|Backup configuration]]
