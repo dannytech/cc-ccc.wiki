@@ -1,4 +1,4 @@
-[[https://github.com/dannytech/cc-ccc-410its/blob/main/DN42-Mind-Map.png|alt=DN42 Mind Map]]
+[[https://github.com/dannytech/cc-ccc-410its/blob/main/CCC-410/DN42-Mind-Map.png|alt=DN42 Mind Map]]
 
 This was created with MindMup for Google Drive and full map can be found at: [MindMap for DN42 Project](https://drive.google.com/file/d/1MutneOceySZv4_ZRMOrDev9rmyQPXp5L/view?usp=sharing)
 
