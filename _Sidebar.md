@@ -32,6 +32,29 @@
 ## Sprints
 
 - [[Sprint 1]]
-  - [[DN42 Registry]]
-  - [[VyOS]]
-  - [[Proxmox]]
+
+## Documentation
+
+<details>
+<summary>By topic</summary>
+
+DN42:
+- [[DN42 Registry]]
+
+Infrastructure:
+- [[VyOS]]
+- [[Proxmox]]
+
+Services:
+- [[ROA]]
+</details>
+
+<details>
+<summary>By sprint</summary>
+
+Sprint 1
+- [[DN42 Registry]]
+- [[VyOS]]
+- [[Proxmox]]
+- [[ROA]]
+</details>
