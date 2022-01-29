@@ -2,7 +2,7 @@ The test network is comprised of two virtual machines running [[VyOS]], with a s
 
 Rather than using hardware, I will be running this virtual network on my at-home hypervisor, which runs Proxmox, and currently has an internal bridge interface configured, which the routers are connected to.
 
-![](https://github.com/dannytech/cc-ccc-410its/blob/main/Test-Network.png)
+![](https://github.com/dannytech/cc-ccc-410its/blob/main/CCC-410/Diagrams/Test-Network.png)
 
 The IP addresses are assigned as follows:
 
