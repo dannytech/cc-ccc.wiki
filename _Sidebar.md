@@ -38,21 +38,25 @@
 <details>
 <summary>By topic</summary>
 
-DN42:
+### DN42
+
 - [[DN42 Registry]]
 
-Infrastructure:
+### Infrastructure
+
 - [[VyOS]]
 - [[Proxmox]]
 
-Services:
+### Services
+
 - [[ROA]]
 </details>
 
 <details>
 <summary>By sprint</summary>
 
-Sprint 1
+### Sprint 1
+
 - [[DN42 Registry]]
 - [[VyOS]]
 - [[Proxmox]]
