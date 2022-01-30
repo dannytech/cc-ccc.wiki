@@ -58,7 +58,7 @@ Note that the equal signs are required. There is another way to manually generat
 
 Then, run `systemctl enable --now gortr` to enable and start the cache. GoRTR will periodically (by default, every 7200 seconds) fetch an updated list to serve. GoRTR listens for HTTP requests on port `8282`, so this should be opened in the firewall. There is also a Prometheus metrics endpoint at `:8080/metrics`. Run `rtrdump -connect localhost:8282 -file debug.json` to ensure GoRTR has started and loaded the cache.
 
-As a side note, make sure the container is configured to autostart on boot in the Proxmox options
+As a side note, make sure the container is configured to autostart on boot in the Proxmox options.
 
 [[https://github.com/dannytech/cc-ccc/blob/main/CCC-412/Sprint%201/Screenshots/ROA%20CT/roa-ct-step10.png|Autostart]]
 
