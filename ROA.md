@@ -55,3 +55,5 @@ GORTR_ARGS=-cache https://dn42.burble.com/roa/dn42_roa_46.json -checktime false 
 ```
 
 There is another way to manually generate the list of DN42 route origin authorizations, but Burble helpfully provides a pre-compiled list at https://dn42.burble.com/roa/dn42_roa_46.json, which is compatible with GoRTR. The argument `-checktime false` disables checking if the file is still valid, and `-verify false` indicates that the list is not signed and no signature should be verified (the point of RPKI is to support public-key infrastructure signing of ROAs, however DN42 chooses to bypass this since the routes are generated from a registry which already requires authentication. Lastly, GoRTR will listen on port `8082`, so this must be opened on the firewall.
+
+Then, run `systemctl enable --now gortr` to enable and start the cache. GoRTR will periodically (by default, every 7200 seconds) fetch an updated list to serve.
