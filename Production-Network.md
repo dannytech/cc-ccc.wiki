@@ -4,7 +4,7 @@ For the final DN42 separate, there are two main networks, the Management and the
 
 # Management
 
-The management network uses the address space `172.19.255.240/28`, which precedes the address space used by DN42, `172.20.0.0/14`.
+The management network uses the address space `172.19.255.240/28`, which precedes the address space used by DN42, `172.20.0.0/14`. The servers on this network have internet connectivity.
 
 | Hostname  | Description                        | IP Address       |
 |:---------:|:-----------------------------------|:----------------:|
@@ -14,9 +14,11 @@ The management network uses the address space `172.19.255.240/28`, which precede
 | `roa-srv` | ROA signature database generator   | `172.19.255.244` |
 | `mon`     | Monitoring and alerts server       | `172.19.255.245` |
 
+For security reasons, no servers on the management network are able to reach any Champlain addresses, these have been specifically blocked in the firewall config.
+
 # DN42
 
-The DN42 network is comprised of two separate networks, one providing services, and one used to access the network without using NAT. These networks uses the address space from `AS4242421878`, `172.23.119.64/27` and `fde6:a552:874f::/48`.
+The DN42 network is actually comprised of two separate networks, one providing services, and one used to access the network without using NAT. These networks uses the address space from `AS4242421878`, `172.23.119.64/27` and `fde6:a552:874f::/48`.
 
 ## Services
 
@@ -31,6 +33,32 @@ The services network uses `172.23.119.64/28` (the first half of the IPv4 allocat
 | `dns-2`  | Fallback DNS resolver             | `172.23.119.69` |
 | `lg`     | BGP Looking Glass                 | `172.23.119.70` |
 
-## Clients
+For security reasons, servers on this network do not have any internet access, only access to DN42. For maintenance, they may be temporarily connected to the management network so they have internet connectivity.
 
-The client network uses `172.23.119.80/28` (the second half of the IPv4 allocation) and `fde6:a552:874f:9a3b::/64`.
+## Access
+
+The access network uses `172.23.119.80/28` (the second half of the IPv4 allocation) and `fde6:a552:874f:9a3b::/64`. It is accessible via Wireguard on standard port `51820/udp`, providing access to DN42 but also to the management network to administer the underlying infrastructure.
+
+# Firewalls
+
+Access to each network is enforced using a [[VyOS]] zone-based firewall. Each of the above networks encompasses an entire zone, plus the WAN and LOCAL zones, for the WAN interface and router itself, respectively. The DN42 zone covers the local DN42 network as well as all peer interfaces.
+
+## Zones
+
+- `WAN`
+- `LOCAL`
+- `MGMT`
+- `ACCESS`
+- `DN42`
+
+## Rulesets
+
+Note that zone pairs not listed below are simply not connected and thereby cannot transit any traffic.
+
+| Name           | Zone Pairs                                                       | Default Action | Rules |
+|:--------------:|:-----------------------------------------------------------------|:--------------:|:------|
+| `ALLOW`        | `LOCAL > *`, `ACCESS > MGMT:DN42`, `MGMT > DN42`                 | Accept         | - |
+| `DENY`         | `WAN > MGMT`, `* > LOCAL`, `DN42 > ACCESS:MGMT`, `MGMT > ACCESS` | Drop           | Accept established/related |
+| `MGMT_WAN`     | `MGMT > WAN`                                                     | Accept         | Drop Champlain addresses |
+| `ACCESS_LOCAL` | `ACCESS > LOCAL`                                                 | Drop           | Accept SSH |
+| `WAN_LOCAL`    | `WAN > LOCAL`                                                    | Drop           | Accept primary Wireguard (`51820/udp`), Accept peer Wireguard (dynamic), Accept GRE, Accept ICMP |
