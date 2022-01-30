@@ -60,6 +60,7 @@ Note that zone pairs not listed below are simply not connected and thereby canno
 | `ALLOW`        | `LOCAL > *`, `ACCESS > MGMT:DN42`, `MGMT > DN42`                 | Accept         | - |
 | `DENY`         | `WAN > MGMT`, `* > LOCAL`, `DN42 > ACCESS:MGMT`, `MGMT > ACCESS` | Drop           | Accept established/related |
 | `MGMT_WAN`     | `MGMT > WAN`                                                     | Accept         | Drop Champlain addresses |
+| `MGMT_LOCAL`   | `MGMT > LOCAL`                                                   | Drop           | Accept SSH, Accept SNMP |
 | `ACCESS_LOCAL` | `ACCESS > LOCAL`                                                 | Drop           | Accept SSH |
 | `WAN_LOCAL`    | `WAN > LOCAL`                                                    | Drop           | Accept primary Wireguard (`51820/udp`), Accept peer Wireguard (dynamic), Accept GRE, Accept ICMP |
 
