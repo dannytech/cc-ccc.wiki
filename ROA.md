@@ -51,12 +51,12 @@ I installed GoRTR simply by finding the latest `.deb` file on the [releases](htt
 To configure GoRTR, edit the file at `/etc/default/gortr`. These environment variables are loaded by the GoRTR and passed to the command as arguments. Set `GORTR_ARGS` to the below:
 
 ```env
-GORTR_ARGS=-cache https://dn42.burble.com/roa/dn42_roa_46.json -checktime false -verify false -bind :8082
+GORTR_ARGS=-cache https://dn42.burble.com/roa/dn42_roa_46.json -checktime false -verify false
 ```
 
-There is another way to manually generate the list of DN42 route origin authorizations, but Burble helpfully provides a pre-compiled list at https://dn42.burble.com/roa/dn42_roa_46.json, which is compatible with GoRTR. The argument `-checktime false` disables checking if the file is still valid, and `-verify false` indicates that the list is not signed and no signature should be verified (the point of RPKI is to support public-key infrastructure signing of ROAs, however DN42 chooses to bypass this since the routes are generated from a registry which already requires authentication. Lastly, GoRTR will listen on port `8082`, so this must be opened on the firewall.
+There is another way to manually generate the list of DN42 route origin authorizations, but Burble helpfully provides a pre-compiled list at https://dn42.burble.com/roa/dn42_roa_46.json, which is compatible with GoRTR. The argument `-checktime false` disables checking if the file is still valid, and `-verify false` indicates that the list is not signed and no signature should be verified (the point of RPKI is to support public-key infrastructure signing of ROAs, however DN42 chooses to bypass this since the routes are generated from a registry which already requires authentication. It's also possible to set up GoRTR with TLS or SSH for security, but due to the network segmentation and little worry of DDoS or other attacks, I opted not to enable this.
 
-Then, run `systemctl enable --now gortr` to enable and start the cache. GoRTR will periodically (by default, every 7200 seconds) fetch an updated list to serve.
+Then, run `systemctl enable --now gortr` to enable and start the cache. GoRTR will periodically (by default, every 7200 seconds) fetch an updated list to serve. GoRTR listens for HTTP requests on port `8282`, so this should be opened in the firewall. There is also a Prometheus metrics endpoint at `:8080/metrics`.
 
 # References
 
