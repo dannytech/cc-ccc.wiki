@@ -60,4 +60,4 @@ Then, run `systemctl enable --now gortr` to enable and start the cache. GoRTR wi
 
 # References
 
-[[ROA/RPKI]](https://wiki.dn42.us/howto/ROA-slash-RPKI)
+[ROA/RPKI](https://wiki.dn42.us/howto/ROA-slash-RPKI)
