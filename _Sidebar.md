@@ -44,6 +44,7 @@
 
 ### Infrastructure
 
+- [[Production Network]]
 - [[VyOS]]
 - [[Proxmox]]
 
@@ -60,5 +61,6 @@
 - [[DN42 Registry]]
 - [[VyOS]]
 - [[Proxmox]]
+- [[Production Network]]
 - [[ROA]]
 </details>
