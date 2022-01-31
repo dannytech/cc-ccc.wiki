@@ -66,6 +66,8 @@ Note that zone pairs not listed below are simply not connected and thereby canno
 
 NAT is implemented for the pair `MGMT > WAN` and `MGMT > DN42`.
 
-### Invalid States
+### Invalid States and `rp_filter`
 
-Note that the firewall **_must not drop DN42 packets with invalid state_** under any circumstances. This is because packets transitting the router may be part of a connection taking separate paths in each direction (asymmetric routing), and so dropping invalid states will break routing through the firewall in some cases. See the [Universal Network Rules](https://wiki.dn42.us/howto/networksettings#note-on-firewalls-conntrack-and-asymmetric-routing) for more info.
+Note that the firewall **_must not drop DN42 packets with invalid state_** under any circumstances, and should usually explicitly allow them. This is because packets transitting the router may be part of a connection taking separate paths in each direction (asymmetric routing), and so dropping invalid states will break routing through the firewall in some cases. See the [Universal Network Rules](https://wiki.dn42.us/howto/networksettings#note-on-firewalls-conntrack-and-asymmetric-routing) for more info.
+
+Another similar limitation applies from the network rules, which is that source validation should be disabled. This security measure rejects packets that return on a different interface than the outgoing connection departed from. It can be disabled following the instructions [here](https://docs.vyos.io/en/latest/configuration/firewall/#cfgcmd-set-firewall-source-validation-strict-loose-disable).
