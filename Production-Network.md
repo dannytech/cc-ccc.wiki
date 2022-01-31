@@ -68,4 +68,4 @@ NAT is implemented for the pair `MGMT > WAN` and `MGMT > DN42`.
 
 ### Invalid States
 
-Note that the firewall _must not drop DN42 packets with invalid state_ under any circumstances. This is because packets transitting the router may be part of a connection taking separate paths in each direction (asymmetric routing), and so dropping invalid states will break routing through the firewall in some cases. See the [Universal Network Rules](https://wiki.dn42.us/howto/networksettings#note-on-firewalls-conntrack-and-asymmetric-routing) for more info.
+Note that the firewall *_must not drop DN42 packets with invalid state_* under any circumstances. This is because packets transitting the router may be part of a connection taking separate paths in each direction (asymmetric routing), and so dropping invalid states will break routing through the firewall in some cases. See the [Universal Network Rules](https://wiki.dn42.us/howto/networksettings#note-on-firewalls-conntrack-and-asymmetric-routing) for more info.
