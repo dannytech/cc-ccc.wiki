@@ -56,10 +56,11 @@ Note that zone pairs not listed below are simply not connected and thereby canno
 
 | Name           | Zone Pairs                  | Default | Rules |
 |:--------------:|:----------------------------|:-------:|:------|
-| `ALLOW`        | `LOCAL > *`, `MGMT > DN42`  | Accept  | - |
+| `ALLOW`        | `LOCAL > *`                 | Accept  | - |
 | `DENY`         | `WAN > MGMT`, `DN42 > MGMT` | Drop    | Accept established/related |
 | `MGMT_LOCAL`   | `MGMT > LOCAL`              | Drop    | Accept established/related, Accept SSH |
 | `MGMT_WAN`     | `MGMT > WAN`                | Accept  | Drop Champlain addresses |
+| `MGMT_DN42`    | `MGMT > DN42`               | Drop    | Accept to AS4242421878 |
 | `DN42_LOCAL`   | `DN42 > LOCAL`              | Drop    | Accept established/related, Accept ICMP, Accept BGP |
 | `WAN_LOCAL`    | `WAN > LOCAL`               | Drop    | Accept established/related, Accept ICMP, Accept primary Wireguard (`51820/udp`), Accept peer Wireguard (`20000-23999/udp`), Accept GRE |
 
