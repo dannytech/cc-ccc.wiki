@@ -9,12 +9,12 @@ The management network uses the address space `172.19.255.240/28`, which precede
 | Hostname  | Description                        | IP Address       |
 |:---------:|:-----------------------------------|:----------------:|
 | -         | Router                             | `172.19.255.241` |
-| `roa-1`   | Primary [[RTR\|ROA]] cache server  | `172.19.255.242` |
-| `roa-2`   | Fallback [[RTR\|ROA]] cache server | `172.19.255.243` |
-| `roa-srv` | ROA signature database generator   | `172.19.255.244` |
-| `mon`     | Monitoring and alerts server       | `172.19.255.245` |
+| `mgmt`    | Management VM                      | `172.19.255.242  |
+| `roa-1`   | Primary [[RTR\|ROA]] cache server  | `172.19.255.243` |
+| `roa-2`   | Fallback [[RTR\|ROA]] cache server | `172.19.255.244` |
+| `roa-srv` | ROA signature database generator   | `172.19.255.245` |
 
-For security reasons, no servers on the management network are able to reach any Champlain addresses, these have been specifically blocked in the firewall config.
+For security reasons, no servers on the management network are able to reach any Champlain addresses, these have been specifically blocked in the firewall config. Management is performed via the `mgmt` VM, accessed through the Proxmox console.
 
 # DN42
 
@@ -37,34 +37,32 @@ For security reasons, servers on this network do not have any internet access, o
 
 ## Access
 
-The access network uses `172.23.119.80/28` (the second half of the IPv4 allocation) and `fde6:a552:874f:9a3b::/64`. It is accessible via Wireguard on standard port `51820/udp`, providing access to DN42 but also to the management network to administer the underlying infrastructure.
+The access network uses `172.23.119.80/28` (the second half of the IPv4 allocation) and `fde6:a552:874f:9a3b::/64`. It is accessible via Wireguard on standard port `51820/udp`, providing access to DN42. Due to this network being directly connected to DN42, it is advised that all clients should be running a firewall on their Wireguard interface.
 
 # Firewalls
 
-Access to each network is enforced using a [[VyOS]] zone-based firewall. Each of the above networks encompasses an entire zone, plus the WAN and LOCAL zones, for the WAN interface and router itself, respectively. The DN42 zone covers the local DN42 network as well as all peer interfaces.
+Access to each network is enforced using a [[VyOS]] zone-based firewall. Each of the above networks encompasses an entire zone, plus the WAN and LOCAL zones, for the WAN interface and router itself, respectively. The DN42 zone covers the local DN42 network as well as all peer interfaces, since there isn't a need to have firewalling between peers.
 
 ## Zones
 
 - `WAN`
 - `LOCAL`
 - `MGMT`
-- `ACCESS`
 - `DN42`
 
 ## Rulesets
 
 Note that zone pairs not listed below are simply not connected and thereby cannot transit any traffic.
 
-| Name           | Zone Pairs                                                       | Default Action | Rules |
-|:--------------:|:-----------------------------------------------------------------|:--------------:|:------|
-| `ALLOW`        | `LOCAL > *`, `ACCESS > MGMT:DN42`, `MGMT > DN42`                 | Accept         | - |
-| `DENY`         | `WAN > MGMT`, `* > LOCAL`, `DN42 > ACCESS:MGMT`, `MGMT > ACCESS` | Drop           | Accept established/related |
-| `MGMT_WAN`     | `MGMT > WAN`                                                     | Accept         | Drop Champlain addresses |
-| `MGMT_LOCAL`   | `MGMT > LOCAL`                                                   | Drop           | Accept SSH, Accept SNMP |
-| `ACCESS_LOCAL` | `ACCESS > LOCAL`                                                 | Drop           | Accept SSH |
-| `WAN_LOCAL`    | `WAN > LOCAL`                                                    | Drop           | Accept primary Wireguard (`51820/udp`), Accept peer Wireguard (dynamic), Accept GRE, Accept ICMP |
+| Name           | Zone Pairs                               | Default | Rules |
+|:--------------:|:-----------------------------------------|:-------:|:------|
+| `ALLOW`        | `LOCAL > *`, `MGMT > DN42`               | Accept  | - |
+| `DENY`         | `WAN > MGMT`, `* > LOCAL`, `DN42 > MGMT` | Drop    | Accept established/related |
+| `MGMT_LOCAL`   | `MGMT > LOCAL`                           | Drop    | Accept SSH |
+| `MGMT_WAN`     | `MGMT > WAN`                             | Accept  | Drop Champlain addresses |
+| `WAN_LOCAL`    | `WAN > LOCAL`                            | Drop    | Accept primary Wireguard (`51820/udp`), Accept peer Wireguard (dynamic), Accept GRE, Accept ICMP |
 
-NAT is implemented for the pair `MGMT > WAN` and `MGMT > DN42`.
+NAT is implemented for the pair `MGMT > WAN`.
 
 ### Invalid States and `rp_filter`
 
