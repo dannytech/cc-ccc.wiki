@@ -54,14 +54,14 @@ Access to each network is enforced using a [[VyOS]] zone-based firewall. Each of
 
 Note that zone pairs not listed below are simply not connected and thereby cannot transit any traffic.
 
-| Name           | Zone Pairs                               | Default | Rules |
-|:--------------:|:-----------------------------------------|:-------:|:------|
-| `ALLOW`        | `LOCAL > *`                              | Accept  | - |
-| `DENY`         | `WAN > MGMT`, `* > LOCAL`, `DN42 > MGMT` | Drop    | Accept established/related |
-| `MGMT_LOCAL`   | `MGMT > LOCAL`                           | Drop    | Accept established/related, Accept SSH |
-| `MGMT_WAN`     | `MGMT > WAN`                             | Accept  | Drop Champlain addresses |
-| `DN42_LOCAL`   | `DN42 > LOCAL`                           | Drop    | Accept established/related, Accept ICMP, Accept BGP |
-| `WAN_LOCAL`    | `WAN > LOCAL`                            | Drop    | Accept established/related, Accept ICMP, Accept primary Wireguard (`51820/udp`), Accept peer Wireguard (`20000-23999/udp`), Accept GRE |
+| Name           | Zone Pairs                  | Default | Rules |
+|:--------------:|:----------------------------|:-------:|:------|
+| `ALLOW`        | `LOCAL > *`                 | Accept  | - |
+| `DENY`         | `WAN > MGMT`, `DN42 > MGMT` | Drop    | Accept established/related |
+| `MGMT_LOCAL`   | `MGMT > LOCAL`              | Drop    | Accept established/related, Accept SSH |
+| `MGMT_WAN`     | `MGMT > WAN`                | Accept  | Drop Champlain addresses |
+| `DN42_LOCAL`   | `DN42 > LOCAL`              | Drop    | Accept established/related, Accept ICMP, Accept BGP |
+| `WAN_LOCAL`    | `WAN > LOCAL`               | Drop    | Accept established/related, Accept ICMP, Accept primary Wireguard (`51820/udp`), Accept peer Wireguard (`20000-23999/udp`), Accept GRE |
 
 NAT is implemented for the pair `MGMT > WAN`.
 
