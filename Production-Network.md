@@ -9,10 +9,10 @@ The management network uses the address space `172.19.255.240/28`, which precede
 | Hostname  | Description                        | IP Address       |
 |:---------:|:-----------------------------------|:----------------:|
 | -         | Router                             | `172.19.255.241` |
-| `mgmt`    | Management VM                      | `172.19.255.242` |
-| `roa-1`   | Primary [[RTR\|ROA]] cache server  | `172.19.255.243` |
-| `roa-2`   | Fallback [[RTR\|ROA]] cache server | `172.19.255.244` |
-| `roa-srv` | ROA signature database generator   | `172.19.255.245` |
+| `roa-1`   | Primary [[RTR\|ROA]] cache server  | `172.19.255.242` |
+| `roa-2`   | Fallback [[RTR\|ROA]] cache server | `172.19.255.243` |
+| `roa-srv` | ROA signature database generator   | `172.19.255.244` |
+| `mgmt`    | Management VM                      | `172.19.255.255` |
 
 For security reasons, no servers on the management network are able to reach any Champlain addresses, these have been specifically blocked in the firewall config. Management is performed via the `mgmt` VM, accessed through the Proxmox console.
 
