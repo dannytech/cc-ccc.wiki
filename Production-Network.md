@@ -18,7 +18,7 @@ For security reasons, no servers on the management network are able to reach any
 
 # DN42
 
-The DN42 network is actually comprised of two separate networks, one providing services, and one used to access the network without using NAT. These networks uses the address space from `AS4242421878`, `172.23.119.64/27` and `fde6:a552:874f::/48`.
+The DN42 network is actually comprised of two separate networks, one providing services, and one used to access the network without using NAT. These networks uses the address space from `AS4242421878`: `172.23.119.64/27` and `fde6:a552:874f::/48`.
 
 ## Services
 
