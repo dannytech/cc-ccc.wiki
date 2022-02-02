@@ -56,7 +56,7 @@ Note that zone pairs not listed below are simply not connected and thereby canno
 
 | Name           | Zone Pairs                  | Default | Rules |
 |:--------------:|:----------------------------|:-------:|:------|
-| `ALLOW`        | `LOCAL > *`                 | Accept  | - |
+| `ALLOW`        | `LOCAL > *`, `MGMT > DN42`  | Accept  | - |
 | `DENY`         | `WAN > MGMT`, `DN42 > MGMT` | Drop    | Accept established/related |
 | `MGMT_LOCAL`   | `MGMT > LOCAL`              | Drop    | Accept established/related, Accept SSH |
 | `MGMT_WAN`     | `MGMT > WAN`                | Accept  | Drop Champlain addresses |
