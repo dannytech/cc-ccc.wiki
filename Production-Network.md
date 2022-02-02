@@ -60,6 +60,7 @@ Note that zone pairs not listed below are simply not connected and thereby canno
 | `DENY`         | `WAN > MGMT`, `* > LOCAL`, `DN42 > MGMT` | Drop    | Accept established/related |
 | `MGMT_LOCAL`   | `MGMT > LOCAL`                           | Drop    | Accept SSH |
 | `MGMT_WAN`     | `MGMT > WAN`                             | Accept  | Drop Champlain addresses |
+| `DN42_LOCAL`   | `DN42 > LOCAL`                           | Drop    | Accept BGP |
 | `WAN_LOCAL`    | `WAN > LOCAL`                            | Drop    | Accept primary Wireguard (`51820/udp`), Accept peer Wireguard (dynamic), Accept GRE, Accept ICMP |
 
 NAT is implemented for the pair `MGMT > WAN`.
