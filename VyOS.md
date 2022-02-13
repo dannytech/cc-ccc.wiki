@@ -84,3 +84,45 @@ set rule 30 match rpki 'invalid'
 ```
 
 Lastly, apply the route map to all peers by going into each peer with `edit protocols bgp <asn> neighbor <endpoint>` and running `set address-family ipv4-unicast route-map import <name>` and `set address-family ipv4-unicast route-map export <name>` (for IPv6 as well, if necessary). This will filter both incoming and outgoing routes according to the route map.
+
+## Firewall
+
+The VyOS firewall engine uses rulesets comprised of a default action and a number of ordered rules. It also separately firewalls IPv4 and IPv6 traffic, in some cases requiring effectively double the work to properly protect both protocols.
+
+As an example, the below configuration would create a new ruleset called `SSH`, which drops all traffic by default, but accepts established connections (for example, to allow return TCP traffic), and accepts SSH traffic.
+
+```bash
+set firewall name SSH default-action drop
+set firewall name SSH rule 1 action accept
+set firewall name SSH rule 1 description "Accept established/related"
+set firewall name SSH rule 1 state established enable
+set firewall name SSH rule 1 state related enable
+set firewall name SSH rule 10 action accept
+set firewall name SSH rule 10 description "Accept SSH"
+set firewall name SSH rule 10 protocol tcp
+set firewall name SSH rule 10 destination port ssh
+```
+
+### Zone-Based Firewall
+
+One method of firewalling is to use a zone-based firewall, as opposed to interface ACLs. This is especially powerful because it can be used to easily define behaviors for traffic based on a destination interface rather than address, and because multiple interfaces can be firewalled at once rather than applying individual ACLs.
+
+Zones can either contain interfaces, including wildcard interfaces (for example, `lt2p*` to automatically add dynamic L2TP interfaces to the zone), or can be defined as the "local" zone, which is the router itself. For example, the below configuration would define a `WAN` and a `LOCAL` zone, and assign the firewall rule created above to traffic flowing from the WAN to the router's WAN IP.
+
+```
+set zone-policy zone WAN interface eth0
+set zone-policy zone LOCAL local-zone
+set zone-policy zone LOCAL from WAN firewall name SSH
+```
+
+## Services
+
+### Router Advertisements
+
+To support IPv6 addressing using Stateless Address Autoconfiguration (SLAAC), the router must be configured to send router advertisements to its connected networks. Luckily, this is extremely simple on VyOS, simply assign a prefix to an interface using the following command, and VyOS will begin sending router advertisements and responding to router solicitations.
+
+```bash
+set service router-advertisement interface eth<N> prefix <prefix>::/64
+```
+
+Make sure that the firewall accepts ICMPv6 router solicitations, and allows outgoing advertisements
