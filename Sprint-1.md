@@ -18,7 +18,8 @@ During this sprint, I will be preparing the production network which will connec
 - [Project Board](https://github.com/dannytech/cc-ccc/projects/2#column-17107825)
 - Documentation
   - [[DN42 Registry]]
-  - [[VyOS]] (continued)
+  - [[Firewall on VyOS|VyOS#firewall]]
+  - [[Services on VyOS|VyOS#services]]
   - [[Proxmox]]
   - [[Production Network]]
   - [[ROA]]
