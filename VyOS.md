@@ -142,3 +142,14 @@ set service router-advertisement interface eth<N> prefix <prefix>::/64
 ```
 
 Make sure that the firewall accepts ICMPv6 router solicitations, and allows outgoing advertisements
+
+# References
+
+* [User Management](https://docs.vyos.io/en/equuleus/configuration/system/login.html)
+* [GRE](https://docs.vyos.io/en/equuleus/configuration/interfaces/tunnel.html)
+* [Wireguard](https://docs.vyos.io/en/equuleus/configuration/interfaces/wireguard.html)
+* [Zone Based Firewall](https://support.vyos.io/en/kb/articles/zone-based-firewall-guide)
+* [BGP](https://docs.vyos.io/en/equuleus/configuration/protocols/bgp.html)
+* [RPKI](https://docs.vyos.io/en/equuleus/configuration/protocols/rpki.html)
+* [SSH](https://docs.vyos.io/en/equuleus/configuration/service/ssh.html)
+* [Router Advertisements](https://docs.vyos.io/en/equuleus/configuration/service/router-advert.html)
