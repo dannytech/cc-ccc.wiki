@@ -117,6 +117,22 @@ set zone-policy zone LOCAL from WAN firewall name SSH
 
 ## Services
 
+### SSH
+
+SSH can be enabled on VyOS by setting an SSH listen address. It also supports a wide range of options, including disabling password authentication.
+
+```bash
+set service ssh listen-address <ip>
+set service ssh disable-password-authentication
+```
+
+If password auth is disabled, then an SSH key must be added to every user which will log in by running the below.
+
+```bash
+set system login user <username> authentication public-key "<username>@<host>" type ssh-ed25519
+set system login user <username> authentication public-key "<username>@<host>" key "..."
+```
+
 ### Router Advertisements
 
 To support IPv6 addressing using Stateless Address Autoconfiguration (SLAAC), the router must be configured to send router advertisements to its connected networks. Luckily, this is extremely simple on VyOS, simply assign a prefix to an interface using the following command, and VyOS will begin sending router advertisements and responding to router solicitations.
