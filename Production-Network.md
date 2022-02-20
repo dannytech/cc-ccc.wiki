@@ -24,13 +24,11 @@ The DN42 network is actually comprised of two separate networks, one providing s
 The services network uses `172.23.119.64/28` (the first half of the IPv4 allocation) and `fde6:a552:874f:1c2d::/64`. EUI-64 is used for predictable address generation based on router advertisements.
 
 | Hostname | Description                       | IPv4 Address    |
-|:--------:|:----------------------------------|:---------------:|
-| -        | Router                            | `172.23.119.65` |
-| `ns-1`   | Primary authoritative DNS server  | `172.23.119.66` |
-| `ns-2`   | Fallback authoritative DNS server | `172.23.119.67` |
-| `dns-1`  | Primary DNS resolver              | `172.23.119.68` |
-| `dns-2`  | Fallback DNS resolver             | `172.23.119.69` |
-| `lg`     | BGP Looking Glass                 | `172.23.119.70` |
+|:--------:|:--------------------|:---------------:|
+| -        | Router              | `172.23.119.65` |
+| `ns-1`   | Primary DNS server  | `172.23.119.66` |
+| `ns-2`   | Fallback DNS server | `172.23.119.67` |
+| `lg`     | BGP Looking Glass   | `172.23.119.78` |
 
 For security reasons, servers on this network do not have any internet access, only access to DN42. For maintenance, they may be temporarily connected to the management network so they have internet connectivity.
 
