@@ -31,3 +31,7 @@ Unfortunately, due to the hold-ups on the router and public IP, I will have to g
 Once again, I made little progress this week. While the public IP should be authorized soon, I've made the decision to transition to a virtual router since the Protectli fell through due to it being a barebones model, at least for the time being. I've also made the decision to work on the DNS servers ahead of time, before connecting to a peer. They will be practically useless until I do peer, but I can hopefully get a partially working server within a few days.
 
 I'll also be updating the networking topology of the Proxmox hypervisor prior to connecting, since I had originally set up vSwitches for an external physical router. I'll need to know more about the physical topology and/or VLANs used in order to properly hook up the router to the outside world.
+
+## Week 2
+
+This week, there was some good news, in that I'll soon be receiving the public IP I need. In Week 3, I'll receive some guidelines and have it hooked up, hopefully meaning I can quickly peer to give the router a touch of the DN42 network by the end of the sprint. There has been essentially no other progress, unfortunately, as this was a major blocking milestone. Depending on the topology of the public link, I may need to mess with some of the host networking, but it should otherwise be fairly trivial to interface with the internet and from there, establish a peering.
