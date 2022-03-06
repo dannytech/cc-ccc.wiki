@@ -32,6 +32,7 @@
 ## Sprints
 
 - [[Sprint 1]]
+- [[Sprint 2]]
 
 ## Documentation
 
@@ -65,4 +66,8 @@
 - [[Proxmox]]
 - [[Production Network]]
 - [[ROA]]
+
+### Sprint 2
+
+- [[VyOS]]
 </details>
