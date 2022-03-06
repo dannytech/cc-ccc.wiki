@@ -19,3 +19,7 @@ Due to holdups from the previous sprint, I will be switching to a virtualized ro
   * [[BGP on VyOS|VyOS#bgp]]
   * [[Peering]]
   * [[DNS]]
+
+# Outcomes
+
+During this 3-week sprint, I did not accomplish the above objectives. I was blocked by getting a public IP, so while I was able to get other parts including the router production-ready (which I had already mostly prepared for by the end of [[Sprint 1]]), and to start on the DNS (as far as simply setting up the servers, not configuring DNS itself), I did not complete the major objectives of connecting to my first peer, including VPN and BGP setup.
