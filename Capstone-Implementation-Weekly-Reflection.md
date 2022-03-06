@@ -35,3 +35,7 @@ I'll also be updating the networking topology of the Proxmox hypervisor prior to
 ## Week 2
 
 This week, there was some good news, in that I'll soon be receiving the public IP I need. In Week 3, I'll receive some guidelines and have it hooked up, hopefully meaning I can quickly peer to give the router a touch of the DN42 network by the end of the sprint. There has been essentially no other progress, unfortunately, as this was a major blocking milestone. Depending on the topology of the public link, I may need to mess with some of the host networking, but it should otherwise be fairly trivial to interface with the internet and from there, establish a peering.
+
+## Week 3
+
+Despite the presumed timeline from the previous week, and some minimal progress, the public IP still is not ready. I have made no additional progress this week, nor for the sprint as a whole.
