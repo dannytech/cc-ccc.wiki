@@ -33,6 +33,7 @@
 
 - [[Sprint 1]]
 - [[Sprint 2]]
+- [[Sprint 3]]
 
 ## Documentation
 
@@ -70,4 +71,10 @@
 ### Sprint 2
 
 - [[VyOS]]
+
+### Sprint 3
+
+- [[VyOS]]
+- [[Peering]]
+- [[DNS]]
 </details>
