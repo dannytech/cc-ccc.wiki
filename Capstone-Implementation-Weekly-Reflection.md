@@ -45,3 +45,5 @@ Despite the presumed timeline from the previous week, and some minimal progress,
 ## Week 1
 
 This week, I was finally able to connect to the public IP provided by IS. I've begun the process of peering, but ran into a few issues which seem to be related to the VPN not connecting properly. Besides this, I'm now able to properly manage the other servers thanks to the internet being available again to them. I also took some time to confirm that the IP is isolated from the Champlain network, although this will make it difficult to VPN into the network from my laptop without chaining several VPN servers.
+
+Next week, I'll have to sort out these issues first, but hopefully should be able to successfully peer and being exploring DN42.
