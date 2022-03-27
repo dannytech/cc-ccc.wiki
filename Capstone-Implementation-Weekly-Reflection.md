@@ -47,3 +47,9 @@ Despite the presumed timeline from the previous week, and some minimal progress,
 This week, I was finally able to connect to the public IP provided by IS. I've begun the process of peering, but ran into a few issues which seem to be related to the VPN not connecting properly. Besides this, I'm now able to properly manage the other servers thanks to the internet being available again to them. I also took some time to confirm that the IP is isolated from the Champlain network, although this will make it difficult to VPN into the network from my laptop without chaining several VPN servers.
 
 Next week, I'll have to sort out these issues first, but hopefully should be able to successfully peer and being exploring DN42.
+
+## Week 2
+
+This week, I sorted out the above issues. First, while I was struggling to connect to Kioubit, my first peer, updating to VyOS 1.4 made it possible to connect over IPv6 link-local addresses, so that I could properly exchange IPv6 routes. I tracked down the other issue to being related to Multiprotocol BGP, which allows a single-stack BGP session to exchange dual-stack routes. If two neighbors are set up for the same AS, some other BGP routers may reject one, which Kioubit appears to do. The fix was to instruct VyOS to only connect with BGP over link-local IPv6, and to exchange both IPv4 and IPv6 routes over this session. The IPv4 address is still used as a next-hop for actual traffic. Besides this, I was able to circumvent the inability to connect to the access VPN from my laptop by instead connecting from the management box, so that I can browse the network from there. Initial results are very promising, including speedtest results greater than 150mbps.
+
+Next week, I'll try to automate this process, and possible will get a jump start on another peer. I'll also try to set up DNS resolvers and authoritative DNS.
