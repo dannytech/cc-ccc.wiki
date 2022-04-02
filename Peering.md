@@ -47,3 +47,7 @@ Then, the below BGP configuration was able to communicate using multiprotocol BG
      remote-as 4242423914
  }
 ```
+
+# Success!
+
+Once you've joined the network, try exploring by visiting sites like wiki.dn42, burble.dn42, search.dn42, and others. Also, visit ca.dn42 to get the most used internal CA certificate.
