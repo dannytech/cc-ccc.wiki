@@ -30,6 +30,11 @@ zone "<zone>" {
 };
 ```
 
-I then created each zone file using [DNSControl](https://stackexchange.github.io/dnscontrol/), a DNS automation tool (see the [`dnsconfig.js`](https://github.com/dannytech/cc-ccc/blob/main/CCC-412/Sprint%203/dnsconfig.js) used to generate the BIND files for this project).
+I then created each zone file using [DNSControl](https://stackexchange.github.io/dnscontrol/), a DNS automation tool (see the [`dnsconfig.js`](https://github.com/dannytech/cc-ccc/blob/main/CCC-412/Sprint%203/dnsconfig.js) used to generate the BIND files for this project). Before starting Bind9, run `systemctl edit bind9` and add the following contents to ensure the server IPs (specifically the IPv6 address from SLAAC) will be up when BIND tries to bind to them.
 
-Then, enable and start the `bind9`/`named` service.
+```ini
+[Unit]
+After=network-online.target
+```
+
+Then, reload `systemd` and enable and start the `bind9`/`named` service.
