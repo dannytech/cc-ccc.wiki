@@ -43,6 +43,7 @@
 ### DN42
 
 - [[DN42 Registry]]
+- [[Peering]]
 
 ### Infrastructure
 
@@ -53,6 +54,7 @@
 ### Services
 
 - [[ROA]]
+- [[DNS]]
 </details>
 
 <details>
