@@ -109,6 +109,25 @@ source:             DN42
 
 Replace `route6` with `route` and an IPv4 netblock for IPv4 routes. The field `max-length` specifies the maximum netblock that can be advertised, meaning that in the above, the smallest netblock that can be advertised would be a `/64` and the largest would be the entire block of `/48`. The use of `max-length` is not required, but is encouraged.
 
+## DNS
+
+DNS objects are optional, but can be used to reserve a `.dn42` domain name and point it to the authoritative DNS servers for that domain. The `nserver` attributes below should contain the FQDN of the authoritative server, plus its IPv4 or IPv6 address. Multiple servers and addresses can be specified by adding additional lines.
+
+```yml
+domain:             champlain.dn42
+nserver:            ns-1.champlain.dn42 172.23.119.66
+nserver:            ns-1.champlain.dn42 fde6:a552:874f:53::1
+nserver:            ns-2.champlain.dn42 172.23.119.67
+nserver:            ns-2.champlain.dn42 fde6:a552:874f:53::2
+admin-c:            DHELLSTERN-DN42
+tech-c:             DHELLSTERN-DN42
+mnt-by:             DHELLSTERN-MNT
+org:                ORG-CHAMPLAIN
+source:             DN42
+```
+
+Similarly, `nserver` records containing just the FQDN (no address) can be added to `inetnum` and `inet6num` records to provide reverse DNS resolution.
+
 # Submitting
 
 Once the changes have been made and committed, first run the `./squash-my-commits` script, which squashes all new commits on the branch into just one. Then, run the `./sign-my-commit --ssh --key <key> DHELLSTERN-MNT` to sign the commit (this will attach the commit to the signature itself, so it does not need to be attached to the conversation of the pull request). The key should be the path to the public or private SSH key file created earlier, and it must correspond to the SSH public key in the maintainer object. Then run `git push --force` and create a new PR to merge in the new allocations. The signature will be automatically verified by a bot, and the schema will be validated. If any changes are requested, perform the same squashing and signing again and it will verify again once the changes are force-pushed. Once all checks pass, a volunteer will verify the request and merge it in.
