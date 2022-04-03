@@ -1,10 +1,10 @@
-First, install the `bind9` package. Then, navigate to `/etc/bind/`, and edit `named.conf`. Comment out any existing lines, and add the following contents. The `listen-on` addresses must be the DN42 IPs of the server to prevent conflicts with the `systemd-resolved` stub listener.
+First, install the `bind9` package. Then, navigate to `/etc/bind/`, and edit `named.conf`. Comment out any existing lines, and add the following contents. The `listen-on` addresses must be the DN42 IPs of the server to prevent conflicts with the `systemd-resolved` stub listener. The `allow-recursion` block should contain the ranges of the local network, otherwise BIND can be used as an open resolver by anyone on DN42.
 
 ```hcl
 options {
         directory "/var/cache/bind";
 
-        allow-recursion { any; };
+        allow-recursion { <ranges>; };
         allow-query-cache { any; };
         allow-query { any; };
         allow-transfer { none; };
