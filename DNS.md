@@ -17,6 +17,14 @@ options {
         empty-zones-enable no;
 };
 
+logging {
+	channel default_file {
+		file "/var/log/named/default.log" size 5m;
+		severity dynamic;
+		print-time yes;
+	};
+};
+
 include "/etc/bind/named.forwarders.conf";
 include "/etc/bind/named.dn42.conf";
 ```
