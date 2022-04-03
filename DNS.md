@@ -29,7 +29,7 @@ include "/etc/bind/named.forwarders.conf";
 include "/etc/bind/named.dn42.conf";
 ```
 
-Then, create the file `named.forwarders.conf`, and add the contents from the [DN42 Wiki](https://www.dn42.dev/services/dns/Configuration) for BIND forwarding. Next, edit `named.dn42.conf`, and add entries for each forward and reverse zone.
+Then, create the file `named.forwarders.conf`, and add the contents from the [DN42 Wiki](https://www.dn42.dev/services/dns/Configuration) for BIND forwarding. Next, edit `named.dn42.conf`, and add entries for each forward and reverse zone. For reverse zones, the syntax `64/27.119.23.172.in-addr.arpa` can be used, for example, to represent the reverse DNS range for `172.23.119.64/27`.
 
 ```
 zone "<zone>" {
