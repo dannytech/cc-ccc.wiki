@@ -115,6 +115,6 @@ Once the changes have been made and committed, first run the `./squash-my-commit
 
 # References
 
-[Registry README](https://git.dn42.dev/dn42/registry/src/branch/master/README.md)
-[Getting Started](https://dn42.dev/howto/Getting-Started)
-[Registry Authentication](https://dn42.dev/howto/Registry-Authentication)
+- [Registry README](https://git.dn42.dev/dn42/registry/src/branch/master/README.md)
+- [Getting Started](https://dn42.dev/howto/Getting-Started)
+- [Registry Authentication](https://dn42.dev/howto/Registry-Authentication)
