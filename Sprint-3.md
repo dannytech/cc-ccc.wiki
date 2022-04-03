@@ -15,4 +15,5 @@ This sprint, I will finally be able to connect to the selected peers, using the 
   * [[Wireguard on VyOS|VyOS#Wireguard]]
   * [[BGP on VyOS|VyOS#BGP]]
   * [[Peering]]
+  * [[DNS on DN42 Registry|DN42 Registry#DNS]]
   * [[DNS]]
