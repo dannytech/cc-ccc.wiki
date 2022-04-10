@@ -56,4 +56,4 @@ ExecStart=/usr/local/bin/hyperglass start
 WantedBy=multi-user.target
 ```
 
-Run `chown -R hyperglass:hyperglass /etc/hyperglass/` to give the `hyperglass` user access to the files it needs, including any SSH keys added to `/etc/hyperglass/`.
+Run `chown -R hyperglass:hyperglass /etc/hyperglass/` to give the `hyperglass` user access to the files it needs, including any SSH keys added to `/etc/hyperglass/`. Do the same for the file `/tmp/hyperglass.log`, or delete it to allow the file to be recreated by the correct user.
