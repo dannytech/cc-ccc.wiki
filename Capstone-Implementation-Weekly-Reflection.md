@@ -59,3 +59,11 @@ Next week, I'll try to automate this process, and possible will get a jump start
 With DN42 peering set up, I got DNS turned up. Now, DNS works both as a resolver for any other `.dn42` domains and reverse resolution, and as an authoritative server for `champlain.dn42`. This is thanks to BIND, which could handle both, including restricting recursive resolution to my local DN42 subnets. I also submitted a pull request to the DN42 registry to add `champlain.dn42` so it could be resolved by other network members, though there is nothing for them to do right now except use the DNS servers.
 
 I opted not to proceed with automation (at least not yet), since not every peering is the same and the time spent customizing any automation to fit the variety of scenarios may not be worth it. I will reevaluate after peering with more people, to see how similar or different, and how tedious it is.
+
+# Sprint 4
+
+## Week 1
+
+Following last week, my pull request was accepted and now the domain `champlain.dn42` is recognized by DNS servers across DN42, though the only records for now are just `ns-1.champlain.dn42` and `ns-2.champlain.dn42`. However, I'm working on changing that. I started work on a new service, `lg.champlain.dn42`, a BGP looking glass service running [[Hyperglass]]. Unfortunately, although the application is being served correctly, I've been unable to get the frontend working properly, it fails to even send requests for information from the router. I hope to solve this soon, but if not I may have to use an alternative application, though these may also have issues since like Hyperglass, they are also lacking in recent commits.
+
+I have not yet started on other peering tasks including automation steps, though from my research I can still use Ansible, I just need to ensure my code is written to be idempotent since Ansible will not fully handle this.
