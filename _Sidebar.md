@@ -56,7 +56,8 @@
 
 - [[ROA]]
 - [[DNS]]
-- [[Hyperglass]]
+- [[Hyperglass]] [Deprecated]
+- [[Looking-Glass]]
 </details>
 
 <details>
@@ -84,5 +85,6 @@
 
 ### Sprint 4
 
-- [[Hyperglass]]
+- [[Hyperglass]] [Deprecated]
+- [[Looking-Glass]]
 </details>
