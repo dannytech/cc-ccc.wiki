@@ -1,3 +1,5 @@
+[Deprecated]
+
 # Introduction
 
 Hyperglass is a modern BGP Looking Glass written in Python, with a React frontend. It uses SSH to connect to supported routers and run commands to gain insight into the current BGP routing and forwarding tables.
@@ -12,7 +14,7 @@ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
 echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
 ```
 
-Then, `apt update` and `apt install nodejs yarn redis-server`. Lastly, install Hyperglass with `python3 -m pip install hyperglass`. Then, run `useradd --system hyperglass` to create a new unprivileged user to run Hyperglass. Run `hyperglass setup` as root to create the Hyperglass files in `/etc/hyperglass/`. Create a new file in this directory called `hyperglass.yaml`, containing the basic UI settings.
+Then, `apt update` and `apt install nodejs yarn redis-server`. Then, run `useradd -md /opt/hyperglass --system hyperglass` to create a new unprivileged user to run Hyperglass. Run `/opt/hyperglass/.local/bin/hyperglass setup` as the new user to create the Hyperglass files in `/etc/hyperglass/` (this folder must be precreated and permissions added for Hyperglass). Create a new file in this directory called `hyperglass.yaml`, containing the basic UI settings.
 
 ```yaml
 primary_asn: 4242421878
@@ -57,3 +59,7 @@ WantedBy=multi-user.target
 ```
 
 Run `chown -R hyperglass:hyperglass /etc/hyperglass/` to give the `hyperglass` user access to the files it needs, including any SSH keys added to `/etc/hyperglass/`. Do the same for the file `/tmp/hyperglass.log`, or delete it to allow the file to be recreated by the correct user.
+
+## Reverse Proxy
+
+Hyperglass runs on `localhost` for additional security, and must be reverse proxied to become externally accessible. Install `nginx` and create the file `
