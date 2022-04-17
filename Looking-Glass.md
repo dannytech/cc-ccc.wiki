@@ -35,7 +35,7 @@ $config['misc']['allow_private_asn'] = true;
 $config['misc']['allow_private_ip'] = true;
 ```
 
-The optional antispam feature requires a SQLite database, and can be disabled with `$config['antispam']['enabled'] = false;`.
+The optional antispam feature requires a SQLite database, and can be disabled with `$config['antispam']['enabled'] = false;`. Make sure the `apache2` service is started and enabled and the looking glass should be available immediately.
 
 ## VyOS
 
