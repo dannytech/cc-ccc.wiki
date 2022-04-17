@@ -16,15 +16,15 @@ $config['frontpage']['image'] = '/etc/lg/champlain.png';
 $config['frontpage']['disclaimer'] = null;
 ```
 
-The `routers` stanzas are the most important, since these specify connection settings for the looking glass. The below configuration sets up passwordless SSH to the router using a key which must be readable by the `www-data` user or group in `/etc/lg/`. The `type` setting tells looking-glass which commands to run to discover the necessary information, and `source-interface-id` is used as the source for ping or traceroute commands.
+The `routers` stanzas are the most important, since these specify connection settings for the looking glass. The below configuration sets up passwordless SSH to the router using a key which must be readable by the `www-data` user or group in `/etc/lg/`. The `type` setting tells looking-glass which commands to run to discover the necessary information, and `source-interface-id` is used as the source IP for ping or traceroute commands.
 
 ```php
 $config['routers']['fw-1']['host'] = '172.23.119.65';
 $config['routers']['fw-1']['user'] = 'lg';
 $config['routers']['fw-1']['private_key'] = '/etc/lg/id_ed25519';
 $config['routers']['fw-1']['auth'] = 'ssh-key';
-$config['routers']['fw-1']['type'] = 'vyos';
-$config['routers']['fw-1']['source-interface-id'] = 'eth2';
+$config['routers']['fw-1']['type'] = 'frr'; // see the VyOS section below for more
+$config['routers']['fw-1']['source-interface-id'] = '172.23.119.65';
 $config['routers']['fw-1']['desc'] = 'DN42 Router';
 ```
 
