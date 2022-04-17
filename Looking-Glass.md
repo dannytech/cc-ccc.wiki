@@ -36,3 +36,7 @@ $config['misc']['allow_private_ip'] = true;
 ```
 
 The optional antispam feature requires a SQLite database, and can be disabled with `$config['antispam']['enabled'] = false;`.
+
+## VyOS
+
+The latest version of looking-glass equates VyOS to Vyatta and therefore runs Quagga commands on the router. However, since VyOS 1.2, the project has used Free Range Routing, which is itself a fork of Quagga with slightly different syntax. For this reason, on VyOS it's better to use `frr` as the router type instead of `vyos`, which remains fully compatible.
