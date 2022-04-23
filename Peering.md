@@ -21,7 +21,7 @@ Usually, you will need to at least send a Wireguard public key, Wireguard endpoi
  private-key <redacted>
 ```
 
-Sometimes, this process requires also requires setting up static tunnel routes. For example, to peer with Kioubit, it was necessary to set up a static route to `172.20.53.98/32`, which was the BGP router on the other end, and to set up the IP `192.168.219.205/32` on my local interface as above, which they would have a static route to. These IPs were used for BGP sessions and next-hops. Combined with the below route, this made the BGP router reachable over IPv4.
+Sometimes, this process requires also requires setting up static tunnel routes. For example, to peer with Kioubit, it was necessary to set up a static route to `172.20.53.98/32`, which was the BGP router on the other end, and to set up the IP `192.168.219.205/32` on my local interface as above, which they would have a static route to. For other peers, an address can be generated using a tool like [this one](https://www.marmot.org.uk/1918.pl?pfxlen=32). These IPs were used for BGP sessions and next-hops. Combined with the below route, this made the BGP router reachable over IPv4.
 
 ```hcl
  route 172.20.53.98/32 {
