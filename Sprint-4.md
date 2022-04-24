@@ -15,3 +15,9 @@ This sprint, I will deliver some polishing touches to my project. Now that I've 
 - Documentation
   - [[Hyperglass]]
   - [[Peering]]
+
+# Outcomes
+
+During this sprint, I accomplished all of the major (but not optional) objectives, connecting with more peers and setting up a looking glass. After struggling for some time with [[Hyperglass]], I moved on to [[Looking-Glass]], which worked just fine, although it lacks some of the fancier features like those in BIRD-LG. I also streamlined the peering process and connected to two more, which has been really cool to see BGP working its magic and prioritizing routes. Below is a small screenshot showing my growing centrality in the network, with three peers.
+
+![image](https://user-images.githubusercontent.com/20747523/164990112-36b0d7a9-a48c-4e58-a40c-ea647f8f4234.png)
