@@ -8,7 +8,7 @@ looking-glass is fairly simple to install. First, install the `apache2`, `php7.4
 
 # Configuration
 
-There are a number of options which should be changed in the configuration file. The below sets the title and a front-cover image, which should be stored in `/etc/lg/` and readable by the group `www-data`.
+There are a number of options which should be changed in the configuration file. The below sets the title and a front-cover image, which should be stored in `/var/www/html/` and readable by the group `www-data` or hosted elsewhere, in which case the image should be a full URL to the image.
 
 ```php
 $config['frontpage']['title'] = 'AS4242421878 Looking Glass';
