@@ -12,7 +12,7 @@ There are a number of options which should be changed in the configuration file.
 
 ```php
 $config['frontpage']['title'] = 'AS4242421878 Looking Glass';
-$config['frontpage']['image'] = '/etc/lg/champlain.png';
+$config['frontpage']['image'] = 'champlain.png';
 $config['frontpage']['disclaimer'] = null;
 ```
 
