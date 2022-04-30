@@ -36,10 +36,9 @@
 - [[Sprint 3]]
 - [[Sprint 4]]
 
-## Documentation
+[[Capstone Implementation Weekly Reflection]]
 
-<details>
-<summary>By topic</summary>
+## Documentation
 
 ### DN42
 
@@ -58,34 +57,3 @@
 - [[DNS]]
 - [[Hyperglass]] [Deprecated]
 - [[Looking-Glass]]
-</details>
-
-<details>
-<summary>By sprint</summary>
-
-[[Capstone Implementation Weekly Reflection]]
-
-### Sprint 1
-
-- [[DN42 Registry]]
-- [[VyOS]]
-- [[Proxmox]]
-- [[Production Network]]
-- [[ROA]]
-
-### Sprint 2
-
-- [[VyOS]]
-
-### Sprint 3
-
-- [[VyOS]]
-- [[Peering]]
-- [[DNS]]
-
-### Sprint 4
-
-- [[Hyperglass]] [Deprecated]
-- [[Looking-Glass]]
-- [[Peering]]
-</details>
