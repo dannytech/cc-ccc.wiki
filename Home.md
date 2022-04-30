@@ -15,7 +15,7 @@ Although I considered other projects, I settled on the DN42 project, with the fo
 - Connect with peers to join DN42
 - Provide some service(s) to the rest of the network
 
-I was able to complete these objectives throughout the 4 Sprints during the implementation semester ([[Sprint 1]], [[Sprint 2]], [[Sprint 3]], [[Sprint 4]]). My weekly observations and project reports can be found in the [[Capstone Implementation Weekly Reflection]]. Further information/demo materials are available using my contact details below.
+I was able to complete these objectives throughout the 4 Sprints during the implementation semester ([[Sprint 1]], [[Sprint 2]], [[Sprint 3]], [[Sprint 4]]). My weekly observations and project reports can be found in the [[Capstone Implementation Weekly Reflection]]. Further information/demo materials are available using my contact details in the footer of this page.
 
 # Navigation
 
