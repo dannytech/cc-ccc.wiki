@@ -80,8 +80,3 @@ Use the links below or to the right to navigate to the project topics. The links
 - [[Looking-Glass]]
 
 ## [[References]]
-
-# Contact
-
-* [LinkedIn](https://linkedin.com/in/daniel-hellstern)
-* [Email](mailto:daniel.hellstern@mymail.champlain.edu)
