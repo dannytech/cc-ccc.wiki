@@ -1,4 +1,4 @@
-# [[Capstone Design|Home]]
+# [[Capstone Design|Home#Design]]
 
 ## Topic
 
@@ -25,7 +25,7 @@
 
 ## [[References]]
 
-# [[Capstone Implementation|Home]]
+# [[Capstone Implementation|Home#implementation]]
 
 - [[Dependencies]]
 
