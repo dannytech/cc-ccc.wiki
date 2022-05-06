@@ -1,5 +1,7 @@
 [Deprecated]
 
+I was unable to get Hyperglass working (there seemed to be an issue on the client side), so the [[Looking-Glass]] program was used instead.
+
 # Introduction
 
 Hyperglass is a modern BGP Looking Glass written in Python, with a React frontend. It uses SSH to connect to supported routers and run commands to gain insight into the current BGP routing and forwarding tables.
