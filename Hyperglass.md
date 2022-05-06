@@ -1,4 +1,4 @@
-[Deprecated]
+**[Deprecated]**
 
 I was unable to get Hyperglass working (there seemed to be an issue on the client side), so the [[Looking-Glass]] program was used instead.
 
